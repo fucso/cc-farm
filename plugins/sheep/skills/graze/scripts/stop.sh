@@ -6,4 +6,4 @@ dir=$(dirname "$0")
 issue=$1
 reason=$2
 "$dir/set-status.sh" "$issue" needs-human
-gh issue comment "$issue" --body "<!-- farm:comment -->"$'\n'"$reason"
+gh issue comment "$issue" --body "<!-- farm:graze:needs-human -->"$'\n'"$reason"
