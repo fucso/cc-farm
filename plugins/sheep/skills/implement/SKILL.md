@@ -58,6 +58,7 @@ argument-hint: "[--pr <PR番号>] <タスク>"
 
   ```
   status: stopped
+  pr: <PR番号。PR が存在する場合だけ書く>
   reason: <reasons.json の name>
   detail: <状況と、人間が判断するために必要なこと>
   ```
