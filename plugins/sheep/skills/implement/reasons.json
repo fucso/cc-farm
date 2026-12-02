@@ -1,0 +1,6 @@
+[
+  {"name": "hidden-dependency", "description": "隠れた依存が見つかった"},
+  {"name": "needs-human", "description": "人間の判断が要る"},
+  {"name": "ambiguous", "description": "内容が曖昧、または既に完了している"},
+  {"name": "blocked", "description": "自分では解消できない理由でブロックされている"}
+]
