@@ -59,11 +59,13 @@ stateDiagram-v2
   - 要件の問題は、Issue に書く。
   - 実装の問題は、PR に書く。
 - エージェントが書くコメントの先頭には、farm のコメントであることが分かるマーカーを入れる。
-  - マーカーの形式は、次の HTML コメント。
+  - マーカーの形式は、次の HTML コメント。<スキル>は書いたスキル名、<種別>はコメントの種類。
 
     ```
-    <!-- farm:comment -->
+    <!-- farm:<スキル>:<種別> -->
     ```
+
+  - 種別は、書いたスキルが定める（例: graze の needs-human、mend の fixed / not-fixed / question / needs-human）。
 
 ## 経緯の置き場所
 

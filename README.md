@@ -34,3 +34,12 @@
 - Issue を読み、poteto-mode で実装し、interrogate で自己レビューし、ドラフトのプルリクエストを作成し、CI を見て、レビュー待ち（farm:status:in-review）にする。
 - 規約は commons 🌾 の common-sense スキルが、Issue の設計規約は issue-design スキルが定義している。
 - マージはしない。それは shepherd 🧑‍🌾（羊飼い）の仕事である。
+
+### mend 🐑
+
+```
+/sheep:mend <PR番号>
+```
+
+- changes requested のレビューコメントに対応し、各スレッドに種別マーカー付きで返信し、レビュー待ち（farm:in-review）に戻す。
+- 質問の返信がある場合は、人間の判断待ち（farm:needs-human）にする。
