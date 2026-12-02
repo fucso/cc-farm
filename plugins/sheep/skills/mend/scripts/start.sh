@@ -5,5 +5,5 @@ set -euo pipefail
 pr=$1
 issue=$(gh pr view "$pr" --json closingIssuesReferences --jq '.closingIssuesReferences[0].number')
 gh pr checkout "$pr"
-farm-set-status "$issue" in-progress
+farm-swap-label "$issue" status in-progress
 echo "$issue"

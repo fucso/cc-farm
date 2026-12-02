@@ -11,6 +11,7 @@
 /plugin marketplace add fucso/cc-farm
 /plugin marketplace add michael-denyer/pstack-claude
 /plugin install sheep@cc-farm
+/plugin install collie@cc-farm
 ```
 
 - sheep 🐑 は commons（共有規約）と pstack（poteto-mode）に依存している。plugin.json の dependencies で宣言しているため、sheep のインストール時に両方が自動でインストールされる。
@@ -19,11 +20,19 @@
 ## 使い方
 
 ```
+/collie:muster <テーマまたはissue番号>
+```
+
+- collie 🐕 が、エージェントと対話して Issue を起票・更新する。
+- 最後に詳細度（farm:detail:idea / draft / ready）を評価し、ラベルを付け替える。
+- ready のときは farm:status:ready も付く。
+
+```
 /sheep:graze <issue番号>
 ```
 
-- Issue を読み、poteto-mode で実装し、interrogate で自己レビューし、ドラフトのプルリクエストを作成し、CI を見て、レビュー待ち（farm:in-review）にする。
-- 規約は commons 🌾 の common-sense スキルが定義している。
+- Issue を読み、poteto-mode で実装し、interrogate で自己レビューし、ドラフトのプルリクエストを作成し、CI を見て、レビュー待ち（farm:status:in-review）にする。
+- 規約は commons 🌾 の common-sense スキルが、Issue の設計規約は issue-design スキルが定義している。
 - マージはしない。それは shepherd 🧑‍🌾（羊飼い）の仕事である。
 
 ### mend 🐑
@@ -32,5 +41,5 @@
 /sheep:mend <PR番号>
 ```
 
-- changes requested のレビューコメントに対応し、各スレッドに種別マーカー付きで返信し、レビュー待ち（farm:in-review）に戻す。
-- 質問の返信がある場合は、人間の判断待ち（farm:needs-human）にする。
+- changes requested のレビューコメントに対応し、各スレッドに種別マーカー付きで返信し、レビュー待ち（farm:status:in-review）に戻す。
+- 質問の返信がある場合は、人間の判断待ち（farm:status:needs-human）にする。

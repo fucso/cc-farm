@@ -1,0 +1,14 @@
+[
+  {
+    "name": "farm:detail:idea",
+    "description": "目的はあるが、節が揃っていない状態。"
+  },
+  {
+    "name": "farm:detail:draft",
+    "description": "節は揃っているが、未確定事項が残る、または完了条件が観測可能でない状態。"
+  },
+  {
+    "name": "farm:detail:ready",
+    "description": "ready の条件を満たす状態。"
+  }
+]

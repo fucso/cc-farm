@@ -1,6 +1,6 @@
 ---
 name: common-sense
-description: farm の共有規約（状態モデル、状態遷移、依存、Issue 形式、Issue の規模、コメント規約、PR 規約、経緯の置き場所）を定義する。Issue のラベル・コメント・PR を扱う前や、Issue を起票する前に参照する。定義のみで、実行はしない。
+description: farm の共有規約（状態モデル、状態遷移、依存、Issue の設計への参照、コメント規約、PR 規約、経緯の置き場所）を定義する。Issue のラベル・コメント・PR を扱う前に参照する。定義のみで、実行はしない。
 user-invocable: false
 ---
 
@@ -11,8 +11,9 @@ user-invocable: false
 
 ## 状態モデル
 
-- ステータスのラベルは Issue にのみ付け、PR には付けない。
+- ステータスのラベルは farm:status: prefix を持つ。Issue にのみ付け、PR には付けない。
 - ステータスのラベルは常に1つまで。遷移時は新しいラベルを付けて古いラベルを外す（付け替え）。
+  - 付け替えの対象は farm:status: prefix のラベルだけ。farm:detail: ラベルには触れない。
 - ラベルの種類と意味は、labels.json に定義している。
 - done はラベルを持たない。Issue が closed（completed）であることから導出する。
 
@@ -20,11 +21,11 @@ user-invocable: false
 
 ```mermaid
 stateDiagram-v2
-    state "farm:ready" as ready
-    state "farm:in-progress" as in_progress
-    state "farm:in-review" as in_review
-    state "farm:needs-human" as needs_human
-    state "farm:blocked" as blocked
+    state "farm:status:ready" as ready
+    state "farm:status:in-progress" as in_progress
+    state "farm:status:in-review" as in_review
+    state "farm:status:needs-human" as needs_human
+    state "farm:status:blocked" as blocked
     [*] --> ready: muster が起票
     ready --> in_progress: graze が着手
     in_progress --> in_review: graze / mend が終了
@@ -47,21 +48,9 @@ stateDiagram-v2
 - blocked は、open な blocker の有無から導出する。
 - 導出した結果に合わせて、blocked ラベルを同期する。
 
-## Issue 形式
+## Issue の設計
 
-- 節構成は、テンプレートファイルに従う。
-  - templates/task.md: 通常の Issue。
-  - templates/bug.md: バグの Issue。
-- 種別は、GitHub の issue type で表す。
-- 完了条件は、チェックボックスで3つまでにする。
-- 設計は基本書かない。
-- プロジェクトの成長に関わる判断は、背景・文脈に記録する。
-
-## Issue の規模
-
-- 1 Issue = 1セッション = 1 PR。
-- 目的は1つにする。
-- 単独で完了できること。
+- Issue の設計は issue-design を参照する。
 
 ## コメント規約
 

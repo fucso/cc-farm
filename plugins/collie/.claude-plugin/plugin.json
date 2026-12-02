@@ -1,0 +1,17 @@
+{
+  "name": "collie",
+  "version": "0.1.0",
+  "description": "cc-farm のマネージャー用プラグイン。",
+  "author": {
+    "name": "fucso"
+  },
+  "dependencies": [
+    {
+      "name": "commons"
+    },
+    {
+      "name": "pstack",
+      "marketplace": "pstack-claude"
+    }
+  ]
+}
