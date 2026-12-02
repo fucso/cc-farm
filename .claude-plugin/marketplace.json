@@ -10,17 +10,17 @@
     {
       "name": "commons",
       "source": "./plugins/commons",
-      "description": "共有規約用プラグイン。common-sense が farm の規約（状態モデル、状態遷移、コメント規約など）を、issue-design が Issue の設計規約と詳細度評価を定義する。"
+      "description": "共有規約用プラグイン。"
     },
     {
       "name": "collie",
       "source": "./plugins/collie",
-      "description": "マネージャー用プラグイン。collie が muster でエージェントと対話して GitHub Issue を起票・更新し、詳細度を評価する。"
+      "description": "マネージャー用プラグイン。"
     },
     {
       "name": "sheep",
       "source": "./plugins/sheep",
-      "description": "ワーカー用プラグイン。sheep が GitHub Issue を1件担当してプルリクエストにする。"
+      "description": "ワーカー用プラグイン。"
     }
   ]
 }

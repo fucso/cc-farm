@@ -45,20 +45,16 @@ argument-hint: "[テーマまたはissue番号]"
      ${CLAUDE_SKILL_DIR}/scripts/create.sh <title> <body-file> <type>
      ```
 
-   - 既存の Issue の場合は、次のコマンドで本文を更新する。
+   - 既存の Issue の場合は、本文を書いたファイルと変更履歴を書いたファイルを用意し、次のスクリプトで本文の更新と変更履歴のコメント投稿をまとめて行う。
 
      ```
-     gh issue edit <issue> --body-file <body-file>
+     ${CLAUDE_SKILL_DIR}/scripts/update.sh <issue> <body-file> <history-file>
      ```
 
-   - 既存の Issue を編集した場合は、変更履歴を書いたファイルを用意し、次のスクリプトでコメントに残す。初回起票時はコメントしない。
-
-     ```
-     ${CLAUDE_SKILL_DIR}/scripts/comment-update.sh <issue> <body-file>
-     ```
+   - 初回起票時は、変更履歴をコメントしない。
 
 5. 詳細度チェック
-   - issue-design の詳細度評価に従って、Issue の詳細度を判定する。
+   - issue-design の詳細度評価（評価指標は criteria.json）に従って、Issue の詳細度を判定する。
    - 次のスクリプトで、farm:detail: ラベルを付け替える。ready の場合は farm:status:ready も付く。
 
      ```
