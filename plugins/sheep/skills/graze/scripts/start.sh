@@ -5,4 +5,4 @@ set -euo pipefail
 issue=$1
 branch=$2
 gh issue develop "$issue" --name "$branch" --checkout
-farm-set-status "$issue" in-progress
+farm-swap-label "$issue" status in-progress

@@ -41,5 +41,5 @@
 /sheep:mend <PR番号>
 ```
 
-- changes requested のレビューコメントに対応し、各スレッドに種別マーカー付きで返信し、レビュー待ち（farm:in-review）に戻す。
-- 質問の返信がある場合は、人間の判断待ち（farm:needs-human）にする。
+- changes requested のレビューコメントに対応し、各スレッドに種別マーカー付きで返信し、レビュー待ち（farm:status:in-review）に戻す。
+- 質問の返信がある場合は、人間の判断待ち（farm:status:needs-human）にする。

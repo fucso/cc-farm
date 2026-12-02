@@ -5,4 +5,4 @@ set -euo pipefail
 issue=$1
 pr=$2
 gh pr ready "$pr"
-farm-set-status "$issue" in-review
+farm-swap-label "$issue" status in-review

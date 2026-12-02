@@ -7,10 +7,10 @@ set -euo pipefail
 issue=$1
 pr=$2
 if [ "${3:-}" = "--question" ]; then
-  farm-set-status "$issue" needs-human
+  farm-swap-label "$issue" status needs-human
   exit 0
 fi
-farm-set-status "$issue" in-review
+farm-swap-label "$issue" status in-review
 reviewers=$(gh pr view "$pr" --json latestReviews \
   --jq '[.latestReviews[] | select(.state == "CHANGES_REQUESTED") | .author.login] | join(",")')
 if [ -n "$reviewers" ]; then
