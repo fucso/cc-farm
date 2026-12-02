@@ -25,7 +25,6 @@ argument-hint: "[テーマまたはissue番号]"
 
 1. 規約の把握
    - /commons:issue-design を呼び出す。
-   - 参照する規約は issue-design のみとする。
 2. 入力の把握
    - issue 番号の場合は、次のコマンドで Issue を取得し、現状の内容を把握する。
 
@@ -50,8 +49,6 @@ argument-hint: "[テーマまたはissue番号]"
      ```
      ${CLAUDE_SKILL_DIR}/scripts/update.sh <issue> <body-file> <history-file>
      ```
-
-   - 初回起票時は、変更履歴をコメントしない。
 
 5. 詳細度チェック
    - issue-design の詳細度評価（評価指標は criteria.json）に従って、Issue の詳細度を判定する。
