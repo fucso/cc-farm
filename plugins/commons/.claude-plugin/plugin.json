@@ -1,7 +1,7 @@
 {
   "name": "commons",
   "version": "0.1.0",
-  "description": "cc-farm の共有規約プラグイン。common-sense スキルが、状態モデル・Issue 形式・コメント規約・PR 規約などを定義する。",
+  "description": "cc-farm の共有規約プラグイン。common-sense が状態モデル・コメント規約・PR 規約などを、issue-design が Issue 形式・規模・詳細度評価を定義する。",
   "author": {
     "name": "fucso"
   }

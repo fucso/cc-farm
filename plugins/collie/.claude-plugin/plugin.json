@@ -1,0 +1,17 @@
+{
+  "name": "collie",
+  "version": "0.1.0",
+  "description": "cc-farm のマネージャー用プラグイン。muster スキルがエージェントと対話して GitHub Issue を起票・更新し、詳細度を評価する。",
+  "author": {
+    "name": "fucso"
+  },
+  "dependencies": [
+    {
+      "name": "commons"
+    },
+    {
+      "name": "pstack",
+      "marketplace": "pstack-claude"
+    }
+  ]
+}
