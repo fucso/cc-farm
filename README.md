@@ -35,6 +35,15 @@
 - 規約は commons 🌾 の common-sense スキルが、Issue の設計規約は issue-design スキルが定義している。
 - マージはしない。それは shepherd 🧑‍🌾（羊飼い）の仕事である。
 
+### roundup 🐕
+
+```
+/collie:roundup
+```
+
+- GitHub の状態を1回スキャンし、graze と mend の dispatch、blocked と ready の付け替えを行う。
+- 閾値を超えて止まっている in-progress と、needs-human の一覧を shepherd 🧑‍🌾 に報告する。
+
 ### mend 🐑
 
 ```

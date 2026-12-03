@@ -38,7 +38,7 @@ stateDiagram-v2
 
 - ready に遷移するのは muster だけ。
 - needs-human への遷移では、理由をコメントに書く。
-- changes requested は、PR の reviewDecision から roundup が検出する。
+- changes requested は、in-review の Issue で mend の対象スレッドが1件以上あることから、roundup が検出する。
 - in-progress の Issue は、shepherd が触らない。
 
 ## 依存
