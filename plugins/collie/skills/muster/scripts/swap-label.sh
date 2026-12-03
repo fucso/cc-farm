@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Issue の farm:<namespace>: ラベルを指定のものに付け替える。他の namespace のラベルには触れない。
-# 使い方: farm-swap-label <issue> <namespace> <value>   例: farm-swap-label 12 status in-progress
+# 使い方: swap-label.sh <issue> <namespace> <value>   例: swap-label.sh 12 status in-progress
 set -euo pipefail
 issue=$1
 namespace=$2

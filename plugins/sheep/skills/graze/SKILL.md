@@ -40,7 +40,7 @@ argument-hint: "[issue番号またはURL]"
    - 結果が stopped の場合は、次のコマンドで止まって終了する。reason と detail を理由に書く。
 
      ```
-     farm-stop graze <issue> <理由>
+     ${CLAUDE_SKILL_DIR}/scripts/stop.sh graze <issue> <理由>
      ```
 
 5. プルリクエストの体裁
