@@ -24,7 +24,7 @@ argument-hint: "[PR番号またはURL]"
    - 次のスクリプトで、対応対象のスレッドを JSON で取得する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/threads.sh <pr>
+     farm-mend-threads <pr>
      ```
 
    - 対象が無い場合は、何も変更せずに終了する。

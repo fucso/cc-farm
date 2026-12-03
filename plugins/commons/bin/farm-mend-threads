@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 対応対象のレビュースレッドを JSON で出力する。
 # 対象: 未解決で、最後のコメントが farm:mend の返信ではないスレッド。
-# 使い方: threads.sh <pr>
+# 使い方: farm-mend-threads <pr>
 set -euo pipefail
 pr=$1
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
