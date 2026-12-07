@@ -7,10 +7,10 @@ set -euo pipefail
 issue=$1
 pr=$2
 if [ "${3:-}" = "--question" ]; then
-  "$(dirname "$0")/../../graze/scripts/swap-label.sh" "$issue" status needs-human
+  "$(dirname "$0")/swap-label.sh" "$issue" status needs-human
   exit 0
 fi
-"$(dirname "$0")/../../graze/scripts/swap-label.sh" "$issue" status in-review
+"$(dirname "$0")/swap-label.sh" "$issue" status in-review
 reviewers=$(gh pr view "$pr" --json latestReviews \
   --jq '[.latestReviews[] | select(.state == "CHANGES_REQUESTED") | .author.login] | join(",")')
 if [ -n "$reviewers" ]; then
