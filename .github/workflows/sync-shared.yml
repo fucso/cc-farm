@@ -1,0 +1,33 @@
+name: sync-shared
+
+on:
+  pull_request:
+    paths:
+      - shared/**
+      - plugins/**
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+      - name: 同期
+        run: shared/sync.sh
+      - name: 差分のコミット
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "shared/ のスクリプトを各プラグインに同期する"
+            git push
+          fi
+      - name: 一致の確認
+        run: shared/sync.sh --check
