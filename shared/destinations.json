@@ -1,6 +1,0 @@
-{
-  "swap-label.sh": [
-    "plugins/sheep/skills/graze/scripts",
-    "plugins/collie/skills/muster/scripts"
-  ]
-}
