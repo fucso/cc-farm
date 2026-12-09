@@ -28,6 +28,6 @@ description: farm の運用に必要なラベルを、現在のリポジトリ�
      ${CLAUDE_SKILL_DIR}/scripts/unmanaged.sh
      ```
 
-   - 1件以上ある場合は、その番号のリストを引数に /collie:fold を呼び出す。
+   - 各番号について、その番号を引数に /collie:fold を1件ずつ呼び出す。
 3. 報告
    - 適用した差分（作成・更新したラベル）を報告する。
