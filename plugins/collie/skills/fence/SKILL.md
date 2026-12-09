@@ -14,7 +14,7 @@ description: farm の運用に必要なラベルを、現在のリポジトリ�
 ## 手順
 
 1. 変更計画の作成
-   - 次のスクリプトを実行する。作成するラベル（create）と、説明を更新するラベル（update）が JSON で出力される。
+   - 次のスクリプトを実行し、出力をファイルに保存する。作成するラベル（create）と、名前と説明を更新するラベル（update）が JSON で出力される。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/sync.sh
@@ -25,11 +25,12 @@ description: farm の運用に必要なラベルを、現在のリポジトリ�
    - 変更計画を shepherd に提示し、適用してよいか確認する。
    - 承認されなかった場合は、何も変えずに終了する。
 3. 適用
-   - 次のスクリプトを実行する。
+   - 承認された変更計画のファイルを渡して、次のスクリプトを実行する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/sync.sh --apply
+     ${CLAUDE_SKILL_DIR}/scripts/sync.sh --apply <plan-file>
      ```
 
+   - 失敗した場合は、手順 1 からやり直す。
 4. 報告
    - 適用した変更を shepherd に報告する。
