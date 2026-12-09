@@ -5,11 +5,10 @@ set -euo pipefail
 issue=$1
 namespace=$2
 target="farm:$namespace:$3"
-current=$(gh issue view "$issue" --json labels --jq ".labels[].name | select(startswith(\"farm:$namespace:\"))")
-args=(--add-label "$target")
+current=$(gh api "repos/{owner}/{repo}/issues/$issue/labels" --paginate --jq ".[].name | select(startswith(\"farm:$namespace:\"))")
+gh api -X POST "repos/{owner}/{repo}/issues/$issue/labels" -f "labels[]=$target" > /dev/null
 while IFS= read -r label; do
   if [ -n "$label" ] && [ "$label" != "$target" ]; then
-    args+=(--remove-label "$label")
+    gh api -X DELETE "repos/{owner}/{repo}/issues/$issue/labels/${label//:/%3A}" > /dev/null
   fi
 done <<< "$current"
-gh issue edit "$issue" "${args[@]}"
