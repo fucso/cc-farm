@@ -12,7 +12,7 @@ argument-hint: "[issue番号またはURL]"
 ## 引数
 
 - issue（必須）: 現在のリポジトリの Issue 番号または URL。$ARGUMENTS で受け取る。
-- issue が無い場合は、他のことをする前にまず聞く。
+- issue が無い、または不正な場合は、聞かずに終了する。
 
 ## 手順
 

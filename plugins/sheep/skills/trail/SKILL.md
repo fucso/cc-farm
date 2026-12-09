@@ -8,13 +8,12 @@ argument-hint: "[PR番号またはURL]"
 
 - PR のブランチに main を取り込み、PR を main に追従させるスキル。
 - 実装から CI 監視までは /sheep:implement に委譲する。
-- 進め方は graze、mend と対称にする。
 
 ## 引数
 
 - pr（必須）: 現在のリポジトリの PR 番号または URL。$ARGUMENTS で受け取る。
 - 対象の Issue は PR から特定する。
-- pr が無い場合は、他のことをする前にまず聞く。
+- pr が無い、または不正な場合は、聞かずに終了する。
 
 ## 手順
 
@@ -26,8 +25,7 @@ argument-hint: "[PR番号またはURL]"
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <pr>
 
-     return 1行目: Issue 番号
-     return 2行目: PR のマージ先（base）
+     return { issue: Issue 番号, base: PR のマージ先 }
      ```
 
 3. 実装
