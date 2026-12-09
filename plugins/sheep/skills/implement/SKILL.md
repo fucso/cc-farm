@@ -28,9 +28,11 @@ argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブラン�
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/merge-upstream.sh <base> [<upstream>...]
+
+     return { status: "merged" } または { status: "conflict", branch: コンフリクトしたブランチ, files: [コンフリクトしたファイル] }（conflict の場合は非ゼロで終了）
      ```
 
-   - コンフリクトで失敗した場合は、作業ツリーに残ったコンフリクトを解消してコミットし、スクリプトを再実行する。
+   - conflict の場合は、files のコンフリクトを解消してコミットし、スクリプトを再実行する。
    - 解消に人間の判断が要る場合は、`git merge --abort` して、reason を needs-human にした stopped で終了する。
 2. 実装
    - タスクを /pstack:poteto-mode に渡して起動する。
