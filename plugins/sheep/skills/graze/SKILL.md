@@ -28,15 +28,30 @@ argument-hint: "[issue番号またはURL]"
    - その Issue を参照する open なプルリクエストが既にないか確認する。
    - 既にある場合は、重複して着手せず、その旨を報告して止まる。
 3. ブランチ作成と着手
-   - 次のスクリプトで、ブランチを作成してチェックアウトし、Issue を in-progress にする。
+   - 次のスクリプトで、ブランチを作成してチェックアウトし、Issue を in-progress にし、PR のマージ先と依存先の PR を決める。
    - ブランチを Issue に紐付けられない環境では、紐付けは PR の Closes に任せる。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <issue> <branch>
+
+     return { base: PRのマージ先, dependencies: [{ issue, pr, branch, base }]（open な依存先の PR） }
      ```
 
 4. 実装
-   - Issue のタイトルと本文をタスクとして、/sheep:implement を呼び出す。
+   - 次のスクリプトで、Issue と依存先の内容を JSON にまとめる。これをタスクとして渡す。
+
+     ```
+     ${CLAUDE_SKILL_DIR}/scripts/context.sh <issue>
+
+     return { issue: { number, title, body }, dependencies: [{ issue: { number, title, body }, pr: { number, branch, title, body } }] }
+     ```
+
+   - 次の形式で /sheep:implement を呼び出す。
+
+     ```
+     /sheep:implement --base <base> --upstream <dependencies の各ブランチ> <context.sh の出力>
+     ```
+
    - 結果が success の場合は、手順 5 に進む。
    - 結果が stopped の場合は、次のコマンドで止まって終了する。reason と detail を理由に書く。
 
