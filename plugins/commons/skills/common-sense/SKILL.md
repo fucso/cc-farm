@@ -33,12 +33,12 @@ stateDiagram-v2
     in_review --> in_progress: changes requested を roundup が検出し、mend が着手
     in_review --> [*]: マージして closed（completed）= done
     ready --> blocked: open な blocker がある
-    blocked --> ready: blocker がすべて closed
+    blocked --> in_progress: blocker がすべて closed になり、graze が着手
 ```
 
 - ready に遷移するのは muster だけ。
 - needs-human への遷移では、理由をコメントに書く。
-- changes requested は、PR の reviewDecision から roundup が検出する。
+- changes requested は、in-review の Issue で mend の対象スレッドが1件以上あることから、roundup が検出する。
 - in-progress の Issue は、shepherd が触らない。
 
 ## 依存
