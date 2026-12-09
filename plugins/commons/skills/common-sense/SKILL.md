@@ -41,6 +41,11 @@ stateDiagram-v2
 - changes requested は、in-review の Issue で mend の対象スレッドが1件以上あることから、roundup が検出する。
 - in-progress の Issue は、shepherd が触らない。
 
+## Issue と PR の紐付け
+
+- ブランチは、可能であれば Issue に紐付けて作成する。
+- ブランチを Issue に紐付けられない環境では、PR 本文の Closes による紐付けで足りる。
+
 ## 依存
 
 - GitHub のネイティブな依存関係（blocked by）を正本とする。

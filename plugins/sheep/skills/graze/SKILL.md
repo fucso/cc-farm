@@ -28,7 +28,8 @@ argument-hint: "[issue番号またはURL]"
    - その Issue を参照する open なプルリクエストが既にないか確認する。
    - 既にある場合は、重複して着手せず、その旨を報告して止まる。
 3. ブランチ作成と着手
-   - 次のスクリプトで、ブランチを Issue に紐付ける。
+   - 次のスクリプトで、ブランチを作成してチェックアウトし、Issue を in-progress にする。
+   - ブランチを Issue に紐付けられない環境では、紐付けは PR の Closes に任せる。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <issue> <branch>
