@@ -33,7 +33,7 @@ stateDiagram-v2
     in_review --> in_progress: changes requested を roundup が検出し、mend が着手
     in_review --> [*]: マージして closed（completed）= done
     ready --> blocked: open な blocker がある
-    blocked --> ready: blocker がすべて closed
+    blocked --> in_progress: blocker がすべて closed になり、graze が着手
 ```
 
 - ready に遷移するのは muster だけ。

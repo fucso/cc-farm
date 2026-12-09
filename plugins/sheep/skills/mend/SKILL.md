@@ -24,7 +24,7 @@ argument-hint: "[PR番号またはURL]"
    - 次のスクリプトで、対応対象のスレッドを JSON で取得する。
 
      ```
-     farm-mend-threads <pr>
+     ${CLAUDE_SKILL_DIR}/scripts/threads.sh <pr>
      ```
 
    - 対象が無い場合は、何も変更せずに終了する。
@@ -41,7 +41,7 @@ argument-hint: "[PR番号またはURL]"
    - 結果が stopped の場合は、次のコマンドで止まって終了する。reason と detail を理由に書く。
 
      ```
-     farm-stop mend <issue> <理由>
+     ${CLAUDE_SKILL_DIR}/scripts/stop.sh mend <issue> <理由>
      ```
 
 5. 返信

@@ -4,7 +4,7 @@
 set -euo pipefail
 issue=$1
 level=$2
-farm-swap-label "$issue" detail "$level"
+"$(dirname "$0")/swap-label.sh" "$issue" detail "$level"
 if [ "$level" = "ready" ] && ! gh issue view "$issue" --json labels --jq '.labels[].name' | grep -q '^farm:status:'; then
-  farm-swap-label "$issue" status ready
+  "$(dirname "$0")/swap-label.sh" "$issue" status ready
 fi

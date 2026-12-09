@@ -1,13 +1,11 @@
 ---
 name: roundup
 description: GitHub の状態を見て、graze と mend の dispatch とラベルの付け替えを行う。単発実行で、必要な処理を済ませて終了する。dispatch の実行を頼まれたときに使う（例: "/collie:roundup"、"roundup して"）。
-argument-hint: ""
 ---
 
 # roundup
 
 - GitHub の状態を1回スキャンし、必要な dispatch とラベルの付け替えを行って終了するスキル。
-- 常駐しない。何度実行しても同じ状態に収束する。
 
 ## 前提
 
@@ -15,10 +13,6 @@ argument-hint: ""
 - gh と jq が利用可能で、認証済みであること。
 - claude の `--cloud` オプションが使えること。
 - farm:status: のラベルがリポジトリに存在すること。
-
-## 引数
-
-- なし。
 
 ## 手順
 
@@ -48,15 +42,10 @@ flowchart TD
     C -->|あり| D[blocked に付け替え]
     C -->|なし| E[graze を dispatch]
     B -->|blocked| F{blocker がすべて closed}
-    F -->|はい| G[ready に付け替え]
+    F -->|はい| G[graze を dispatch]
     B -->|in-review| H{mend の対象スレッドが1件以上}
     H -->|はい| I[mend を dispatch]
     B -->|in-progress| J{閾値を超えて変化なし}
     J -->|はい| K[報告対象]
     B -->|needs-human| K
 ```
-
-## ガードレール
-
-- dispatch の記録を Issue にコメントしない。
-- in-progress と needs-human の Issue は dispatch しない。
