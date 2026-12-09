@@ -35,6 +35,16 @@
 - 規約は commons 🌾 の common-sense スキルが、Issue の設計規約は issue-design スキルが定義している。
 - マージはしない。それは shepherd 🧑‍🌾（羊飼い）の仕事である。
 
+### fence 🐕
+
+```
+/collie:fence
+```
+
+- farm を導入するリポジトリ（field 🌱）に、farm の運用に必要なラベル（farm:status: と farm:detail:）を登録する。
+- 作成・更新するラベルを変更計画として提示し、shepherd 🧑‍🌾 の確認を得てから適用する。
+- 既にあるラベルは、説明だけを定義に合わせる。何度実行しても同じ状態に収束する。
+
 ### roundup 🐕
 
 ```
