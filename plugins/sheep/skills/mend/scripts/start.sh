@@ -4,6 +4,8 @@
 set -euo pipefail
 pr=$1
 issue=$(gh pr view "$pr" --json closingIssuesReferences --jq '.closingIssuesReferences[0].number')
-gh pr checkout "$pr"
+branch=$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq .head.ref)
+git fetch origin "$branch"
+git checkout -B "$branch" FETCH_HEAD
 "$(dirname "$0")/swap-label.sh" "$issue" status in-progress
 echo "$issue"
