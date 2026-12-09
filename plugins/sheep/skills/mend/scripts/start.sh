@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# PR のブランチをチェックアウトし、対象の Issue を着手状態にして、マージ先と依存先の PR を取り込む。
+# PR のブランチをチェックアウトし、対象の Issue を着手状態にして、取り込む依存先の PR を決める。
 # マージ先が closed になった依存先のブランチであれば、マージ先を既定ブランチに付け替える。
-# 出力: 1行目に Issue 番号、2行目に取り込んだ依存先の PR の JSON
+# 出力: 1行目に Issue 番号、2行目以降に PR のマージ先（base）と依存先の PR の JSON
 # 使い方: start.sh <pr>
 set -euo pipefail
 pr=$1
@@ -16,4 +16,5 @@ if [ "$base" != "$default" ] && [ -n "$(gh api "repos/{owner}/{repo}/pulls?state
   base=$default
 fi
 echo "$issue"
-"$dir/merge-upstream.sh" "$issue" "$base"
+deps=$("$dir/dependency-prs.sh" "$issue")
+jq -n --arg base "$base" --argjson dependencies "$deps" '{base: $base, dependencies: $dependencies}'

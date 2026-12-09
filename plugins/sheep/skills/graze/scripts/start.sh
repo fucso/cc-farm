@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# ブランチを作成してチェックアウトし、Issue を着手状態にして、マージ先と依存先の PR を取り込む。
+# ブランチを作成してチェックアウトし、Issue を着手状態にして、PR のマージ先と取り込む依存先の PR を決める。
 # GraphQL が使えれば Issue に紐付けて作成し、403 の場合は git で作成する（紐付けは PR の Closes に任せる）。
-# 出力: PR のマージ先（base）と、取り込んだ依存先の PR の JSON
+# 出力: PR のマージ先（base）と、依存先の PR の JSON
 # 使い方: start.sh <issue> <branch>
 set -euo pipefail
 issue=$1
@@ -16,6 +16,6 @@ if ! error=$(gh issue develop "$issue" --name "$branch" --checkout 2>&1); then
 fi
 "$dir/swap-label.sh" "$issue" status in-progress
 default=$(gh api "repos/{owner}/{repo}" --jq .default_branch)
-base=$("$dir/dependency-prs.sh" "$issue" | jq -r --arg default "$default" '[.[] | select(.base == $default)][0].branch // $default')
-deps=$("$dir/merge-upstream.sh" "$issue" "$default")
+deps=$("$dir/dependency-prs.sh" "$issue")
+base=$(jq -r --arg default "$default" '[.[] | select(.base == $default)][0].branch // $default' <<< "$deps")
 jq -n --arg base "$base" --argjson dependencies "$deps" '{base: $base, dependencies: $dependencies}'
