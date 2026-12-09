@@ -12,8 +12,9 @@ issues_with() {
   gh issue list --state open --label "farm:status:$1" --limit 200 --json number --jq '.[].number'
 }
 
-open_blockers() {
-  gh api "repos/$repo/issues/$1/dependencies/blocked_by" --paginate --jq '[.[] | select(.state == "open")] | length' | jq -s 'add // 0'
+unready_blockers() {
+  gh api "repos/$repo/issues/$1/dependencies/blocked_by" --paginate \
+    --jq '[.[] | select(.state == "open" and all(.labels[]; .name != "farm:status:in-review"))] | length' | jq -s 'add // 0'
 }
 
 dispatch() {
@@ -31,7 +32,7 @@ relabeled=()
 stalled=()
 
 for n in $(issues_with ready); do
-  if [ "$(open_blockers "$n")" -gt 0 ]; then
+  if [ "$(unready_blockers "$n")" -gt 0 ]; then
     "$script_dir/swap-label.sh" "$n" status blocked
     relabeled+=("{\"issue\":$n,\"to\":\"blocked\"}")
   else
@@ -41,7 +42,7 @@ for n in $(issues_with ready); do
 done
 
 for n in $(issues_with blocked); do
-  if [ "$(open_blockers "$n")" -eq 0 ]; then
+  if [ "$(unready_blockers "$n")" -eq 0 ]; then
     dispatch graze "$n"
     dispatched+=("{\"skill\":\"graze\",\"issue\":$n}")
   fi
