@@ -38,10 +38,10 @@ description: GitHub の状態を見て、graze と mend の dispatch とラベ�
 ```mermaid
 flowchart TD
     A[farm:status: ごとに Issue を取得] --> B{ステータス}
-    B -->|ready| C{open な blocker}
+    B -->|ready| C{closed でも in-review でもない blocker}
     C -->|あり| D[blocked に付け替え]
     C -->|なし| E[graze を dispatch]
-    B -->|blocked| F{blocker がすべて closed}
+    B -->|blocked| F{blocker がすべて closed または in-review}
     F -->|はい| G[graze を dispatch]
     B -->|in-review| H{mend の対象スレッドが1件以上}
     H -->|はい| I[mend を dispatch]

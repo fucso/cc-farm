@@ -32,8 +32,8 @@ stateDiagram-v2
     in_progress --> needs_human: 人間の判断が要る問題を検出
     in_review --> in_progress: changes requested を roundup が検出し、mend が着手
     in_review --> [*]: マージして closed（completed）= done
-    ready --> blocked: open な blocker がある
-    blocked --> in_progress: blocker がすべて closed になり、graze が着手
+    ready --> blocked: closed でも in-review でもない blocker がある
+    blocked --> in_progress: blocker がすべて closed または in-review になり、graze が着手
 ```
 
 - ready に遷移するのは muster だけ。
@@ -50,7 +50,7 @@ stateDiagram-v2
 
 - GitHub のネイティブな依存関係（blocked by）を正本とする。
 - Issue 本文には、依存を書かない。
-- blocked は、open な blocker の有無から導出する。
+- blocked は、closed でも in-review でもない blocker の有無から導出する。
 - 導出した結果に合わせて、blocked ラベルを同期する。
 
 ## Issue の設計
