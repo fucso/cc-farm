@@ -7,7 +7,9 @@ set -euo pipefail
 pr=$1
 dir=$(dirname "$0")
 issue=$(gh pr view "$pr" --json closingIssuesReferences --jq '.closingIssuesReferences[0].number')
-gh pr checkout "$pr" >&2
+branch=$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq .head.ref)
+git fetch origin "$branch" >&2
+git checkout -B "$branch" --track "origin/$branch" >&2
 "$dir/verify-branch.sh" trail "$issue" "$pr" >&2
 "$dir/swap-label.sh" "$issue" status in-progress
 base=$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq .base.ref)

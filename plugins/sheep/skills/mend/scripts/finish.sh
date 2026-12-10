@@ -11,8 +11,16 @@ if [ "${3:-}" = "--question" ]; then
   exit 0
 fi
 "$(dirname "$0")/swap-label.sh" "$issue" status in-review
-reviewers=$(gh pr view "$pr" --json latestReviews \
-  --jq '[.latestReviews[] | select(.state == "CHANGES_REQUESTED") | .author.login] | join(",")')
+reviewers=$(gh api "repos/{owner}/{repo}/pulls/$pr/reviews" --paginate --jq '.[]' | jq -rs '
+  map(select(.state != "COMMENTED" and .state != "PENDING"))
+  | group_by(.user.login)
+  | map(max_by(.submitted_at))
+  | map(select(.state == "CHANGES_REQUESTED") | .user.login)
+  | .[]')
 if [ -n "$reviewers" ]; then
-  gh pr edit "$pr" --add-reviewer "$reviewers"
+  args=()
+  while IFS= read -r reviewer; do
+    args+=(-f "reviewers[]=$reviewer")
+  done <<< "$reviewers"
+  gh api -X POST "repos/{owner}/{repo}/pulls/$pr/requested_reviewers" "${args[@]}" > /dev/null
 fi
