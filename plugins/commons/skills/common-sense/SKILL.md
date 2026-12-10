@@ -26,7 +26,8 @@ stateDiagram-v2
     state "farm:status:in-review" as in_review
     state "farm:status:needs-human" as needs_human
     state "farm:status:blocked" as blocked
-    [*] --> ready: muster が起票
+    [*] --> ready: muster が起票、または fold が取り込み
+    [*] --> in_review: fold が open な PR を持つ Issue を取り込み
     ready --> in_progress: graze が着手
     in_progress --> in_review: graze / mend が終了
     in_progress --> needs_human: 人間の判断が要る問題を検出
@@ -38,7 +39,8 @@ stateDiagram-v2
     blocked --> in_progress: blocker がすべて closed または in-review になり、graze が着手
 ```
 
-- ready に遷移するのは muster だけ。
+- ready に遷移するのは muster と fold だけ。
+- fold は、詳細度が ready の Issue を ready に、open な PR を持つ Issue を in-review にする。それ以外の Issue にはステータスを付けない。
 - needs-human への遷移では、理由をコメントに書く。
 - changes requested は、in-review の Issue で mend の対象スレッドが1件以上あることから、roundup が検出する。
 - behind は、in-review の Issue の PR のブランチが base より遅れていることから、roundup が検出する。ただし mend の対象スレッドがある場合は、mend を先に dispatch する。
