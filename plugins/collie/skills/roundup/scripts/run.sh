@@ -49,7 +49,9 @@ for n in $(issues_with blocked); do
 done
 
 for n in $(issues_with in-review); do
-  pr=$(gh pr list --state open --json number,closingIssuesReferences \
+  pr=$("$script_dir/graphql-fallback.sh" \
+    "gh api 'repos/{owner}/{repo}/pulls?state=open&per_page=100' --paginate --jq '[.[] | select((.body // \"\") | test(\"Closes #$n\\\\b\")) | .number][0] // empty'" \
+    gh pr list --state open --json number,closingIssuesReferences \
     --jq "[.[] | select(any(.closingIssuesReferences[]; .number == $n)) | .number][0] // empty")
   if [ -n "$pr" ] && [ "$("$script_dir/threads.sh" "$pr" | jq length)" -gt 0 ]; then
     dispatch mend "$pr"

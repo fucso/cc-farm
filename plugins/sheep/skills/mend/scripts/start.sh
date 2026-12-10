@@ -6,7 +6,9 @@
 set -euo pipefail
 pr=$1
 dir=$(dirname "$0")
-issue=$(gh pr view "$pr" --json closingIssuesReferences --jq '.closingIssuesReferences[0].number')
+# PR が閉じる Issue は、GraphQL が 403 の場合は PR 本文の Closes から取得する。
+issue=$("$dir/graphql-fallback.sh" "gh api repos/{owner}/{repo}/pulls/$pr --jq '(.body // \"\") | capture(\"Closes #(?<n>[0-9]+)\") | .n'" \
+  gh pr view "$pr" --json closingIssuesReferences --jq '.closingIssuesReferences[0].number')
 git fetch origin "$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq .head.ref)"
 git checkout -B "$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq .head.ref)" FETCH_HEAD
 "$dir/swap-label.sh" "$issue" status in-progress
