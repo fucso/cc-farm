@@ -4,8 +4,7 @@
 # 使い方: threads.sh <pr>
 set -euo pipefail
 pr=$1
-repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
-gh api graphql -F owner="${repo%/*}" -F name="${repo#*/}" -F pr="$pr" -f query='
+gh api graphql -F owner='{owner}' -F name='{repo}' -F pr="$pr" -f query='
 query($owner: String!, $name: String!, $pr: Int!) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $pr) {

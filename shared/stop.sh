@@ -6,4 +6,5 @@ skill=$1
 issue=$2
 reason=$3
 "$(dirname "$0")/swap-label.sh" "$issue" status needs-human
-gh issue comment "$issue" --body "<!-- farm:$skill:needs-human -->"$'\n'"$reason"
+gh api -X POST "repos/{owner}/{repo}/issues/$issue/comments" \
+  -f body="<!-- farm:$skill:needs-human -->"$'\n'"$reason" > /dev/null

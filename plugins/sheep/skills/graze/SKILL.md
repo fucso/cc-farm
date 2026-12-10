@@ -22,7 +22,7 @@ argument-hint: "[issue番号またはURL]"
    - 次のコマンドで Issue を取得し、タイトルと本文をタスクとして扱う。
 
      ```
-     gh issue view <issue>
+     gh api repos/{owner}/{repo}/issues/<issue>
      ```
 
    - その Issue を参照する open なプルリクエストが既にないか確認する。
