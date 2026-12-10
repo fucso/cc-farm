@@ -29,7 +29,10 @@ dispatch() {
   local skill=$1 target=$2 entry=$3 url error err
   local prompt="AGENTS.md を読み、そのルールに従うこと。次のコマンドでプラグインをインストールすること。
 claude plugin marketplace add michael-denyer/pstack-claude
-その後、/sheep:$skill $target を実行すること。"
+claude plugin marketplace add $repo
+claude plugin install sheep@cc-farm
+その後、/sheep:$skill $target を実行すること。
+スキルを起動できなかった場合は、plugins/sheep/skills/$skill/SKILL.md を辿り、その手順を最後まで実行すること。"
   err=$(mktemp)
   origin=$(git branch --show-current)
   if [ "$skill" != graze ] && ! gh pr checkout "$target" >"$err" 2>&1; then
