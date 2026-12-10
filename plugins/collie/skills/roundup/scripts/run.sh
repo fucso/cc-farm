@@ -68,8 +68,7 @@ for n in $(issues_with blocked); do
 done
 
 for n in $(issues_with in-review); do
-  pr=$(gh pr list --state open --json number,closingIssuesReferences \
-    --jq "[.[] | select(any(.closingIssuesReferences[]; .number == $n)) | .number][0] // empty")
+  pr=$("$script_dir/open-prs.sh" "$n" | jq -r '.[0].number // empty')
   if [ -n "$pr" ] && [ "$("$script_dir/threads.sh" "$pr" | jq length)" -gt 0 ]; then
     dispatch mend "$pr" "{\"skill\":\"mend\",\"issue\":$n,\"pr\":$pr}"
   elif [ -n "$pr" ] && [ "$(behind_by "$pr")" -gt 0 ]; then

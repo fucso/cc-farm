@@ -1,0 +1,1 @@
+../../../../../shared/closing-issue.sh

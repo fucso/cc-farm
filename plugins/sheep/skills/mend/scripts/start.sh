@@ -7,7 +7,7 @@
 set -euo pipefail
 pr=$1
 dir=$(dirname "$0")
-issue=$(gh pr view "$pr" --json closingIssuesReferences --jq '.closingIssuesReferences[0].number')
+issue=$("$dir/closing-issue.sh" "$pr")
 branch=$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq .head.ref)
 git fetch origin "$branch" >&2
 git checkout -B "$branch" --track "origin/$branch" >&2
