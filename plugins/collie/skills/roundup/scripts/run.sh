@@ -5,11 +5,11 @@ set -euo pipefail
 script_dir=$(cd "$(dirname "$0")" && pwd)
 dir=$script_dir/..
 stalled_minutes=$(jq .stalledInProgressMinutes "$dir/thresholds.json")
-repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+repo=$(gh api repos/{owner}/{repo} --jq .full_name)
 now=$(date +%s)
 
 issues_with() {
-  gh issue list --state open --label "farm:status:$1" --limit 200 --json number --jq '.[].number'
+  gh api "repos/$repo/issues?state=open&labels=farm:status:$1" --paginate --jq '.[] | select(has("pull_request") | not) | .number'
 }
 
 unready_blockers() {

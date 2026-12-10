@@ -4,10 +4,10 @@
 set -euo pipefail
 issue=$1
 pr=$2
-body=$(gh pr view "$pr" --json body --jq .body)
+body=$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq .body)
 if ! grep -qE "Closes #$issue\b" <<< "$body"; then
-  gh pr edit "$pr" --body "$body"$'\n\n'"Closes #$issue"
+  gh api -X PATCH "repos/{owner}/{repo}/pulls/$pr" -f body="$body"$'\n\n'"Closes #$issue" > /dev/null
 fi
-if [ "$(gh pr view "$pr" --json isDraft --jq .isDraft)" = "false" ]; then
+if [ "$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq .draft)" = "false" ]; then
   gh pr ready "$pr" --undo
 fi

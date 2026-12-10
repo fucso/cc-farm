@@ -10,6 +10,5 @@ case "$kind" in
   fixed | not-fixed | question) ;;
   *) echo "kind は fixed / not-fixed / question のいずれか: $kind" >&2; exit 1 ;;
 esac
-repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
-gh api -X POST "repos/$repo/pulls/$pr/comments/$comment/replies" \
+gh api -X POST "repos/{owner}/{repo}/pulls/$pr/comments/$comment/replies" \
   -f body="<!-- farm:mend:$kind -->"$'\n'"$body"

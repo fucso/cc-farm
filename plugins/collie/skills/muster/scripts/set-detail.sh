@@ -5,6 +5,6 @@ set -euo pipefail
 issue=$1
 level=$2
 "$(dirname "$0")/swap-label.sh" "$issue" detail "$level"
-if [ "$level" = "ready" ] && ! gh issue view "$issue" --json labels --jq '.labels[].name' | grep -q '^farm:status:'; then
+if [ "$level" = "ready" ] && ! gh api "repos/{owner}/{repo}/issues/$issue/labels" --paginate --jq '.[].name' | grep -q '^farm:status:'; then
   "$(dirname "$0")/swap-label.sh" "$issue" status ready
 fi

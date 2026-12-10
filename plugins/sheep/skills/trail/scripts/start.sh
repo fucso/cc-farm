@@ -6,7 +6,9 @@ set -euo pipefail
 pr=$1
 dir=$(dirname "$0")
 issue=$("$dir/closing-issue.sh" "$pr")
-gh pr checkout "$pr" >&2
+branch=$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq .head.ref)
+git fetch origin "$branch" >&2
+git checkout -B "$branch" FETCH_HEAD >&2
 "$dir/swap-label.sh" "$issue" status in-progress
 base=$(gh api "repos/{owner}/{repo}/pulls/$pr" --jq .base.ref)
 jq -n --argjson issue "$issue" --arg base "$base" '{issue: $issue, base: $base}'
