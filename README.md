@@ -51,7 +51,7 @@
 /collie:roundup
 ```
 
-- GitHub の状態を1回スキャンし、graze と mend の dispatch、ready から blocked への付け替えを行う。
+- GitHub の状態を1回スキャンし、graze、mend、trail の dispatch、ready から blocked への付け替えを行う。
 - 閾値を超えて止まっている in-progress と、needs-human の一覧を shepherd 🧑‍🌾 に報告する。
 
 ### mend 🐑
@@ -62,3 +62,12 @@
 
 - changes requested のレビューコメントに対応し、各スレッドに種別マーカー付きで返信し、レビュー待ち（farm:status:in-review）に戻す。
 - 質問の返信がある場合は、人間の判断待ち（farm:status:needs-human）にする。
+
+### trail 🐑
+
+```
+/sheep:trail <PR番号>
+```
+
+- 他の PR のマージで base より behind になった PR に base を取り込み、コンフリクトの解消と CI のパスまで進め、レビュー待ち（farm:status:in-review）に戻す。
+- 解消できない場合は、人間の判断待ち（farm:status:needs-human）にする。

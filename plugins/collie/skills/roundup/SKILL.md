@@ -1,6 +1,6 @@
 ---
 name: roundup
-description: GitHub の状態を見て、graze と mend の dispatch とラベルの付け替えを行う。単発実行で、必要な処理を済ませて終了する。dispatch の実行を頼まれたときに使う（例: "/collie:roundup"、"roundup して"）。
+description: GitHub の状態を見て、graze、mend、trail の dispatch とラベルの付け替えを行う。単発実行で、必要な処理を済ませて終了する。dispatch の実行を頼まれたときに使う（例: "/collie:roundup"、"roundup して"）。
 ---
 
 # roundup
@@ -45,6 +45,8 @@ flowchart TD
     F -->|はい| G[graze を dispatch]
     B -->|in-review| H{mend の対象スレッドが1件以上}
     H -->|はい| I[mend を dispatch]
+    H -->|いいえ| L{ブランチが base より behind}
+    L -->|はい| M[trail を dispatch]
     B -->|in-progress| J{閾値を超えて変化なし}
     J -->|はい| K[報告対象]
     B -->|needs-human| K

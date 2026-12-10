@@ -17,6 +17,12 @@ unready_blockers() {
     --jq '[.[] | select(.state == "open" and all(.labels[]; .name != "farm:status:in-review"))] | length' | jq -s 'add // 0'
 }
 
+behind_by() {
+  local base head
+  read -r base head < <(gh api "repos/$repo/pulls/$1" --jq '"\(.base.ref) \(.head.sha)"')
+  gh api "repos/$repo/compare/$head...$base" --jq .ahead_by 2>/dev/null || echo 0
+}
+
 dispatch() {
   local skill=$1 target=$2
   local prompt="AGENTS.md を読み、そのルールに従うこと。次のコマンドでプラグインをインストールすること。
@@ -54,6 +60,9 @@ for n in $(issues_with in-review); do
   if [ -n "$pr" ] && [ "$("$script_dir/threads.sh" "$pr" | jq length)" -gt 0 ]; then
     dispatch mend "$pr"
     dispatched+=("{\"skill\":\"mend\",\"issue\":$n,\"pr\":$pr}")
+  elif [ -n "$pr" ] && [ "$(behind_by "$pr")" -gt 0 ]; then
+    dispatch trail "$pr"
+    dispatched+=("{\"skill\":\"trail\",\"issue\":$n,\"pr\":$pr}")
   fi
 done
 
