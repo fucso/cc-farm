@@ -6,7 +6,7 @@
 set -euo pipefail
 pr=$1
 dir=$(dirname "$0")
-issue=$(gh pr view "$pr" --json closingIssuesReferences --jq '.closingIssuesReferences[0].number')
+issue=$("$dir/closing-issue.sh" "$pr")
 gh pr checkout "$pr"
 "$dir/swap-label.sh" "$issue" status in-progress
 default=$(gh api "repos/{owner}/{repo}" --jq .default_branch)
