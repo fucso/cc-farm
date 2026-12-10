@@ -29,7 +29,7 @@ argument-hint: "[テーマまたはissue番号]"
    - issue 番号の場合は、次のコマンドで Issue を取得し、現状の内容を把握する。
 
      ```
-     gh issue view <issue>
+     gh api repos/{owner}/{repo}/issues/<issue>
      ```
 
    - テーマの場合は、テーマの内容を把握する。

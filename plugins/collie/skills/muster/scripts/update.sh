@@ -5,8 +5,8 @@ set -euo pipefail
 issue=$1
 body_file=$2
 history_file=$3
-gh issue edit "$issue" --body-file "$body_file"
+gh api -X PATCH "repos/{owner}/{repo}/issues/$issue" -F body=@"$body_file" > /dev/null
 {
   echo "<!-- farm:muster:updated -->"
   cat "$history_file"
-} | gh issue comment "$issue" --body-file -
+} | gh api -X POST "repos/{owner}/{repo}/issues/$issue/comments" -F body=@- > /dev/null
