@@ -24,6 +24,7 @@ behind_by() {
 }
 
 # dispatch <skill> <target> <結果に載せる JSON>
+# mend と trail は、セッションの開始点を対象 PR のブランチに合わせるため、dispatch の間だけ対象 PR のブランチをチェックアウトする。
 dispatch() {
   local skill=$1 target=$2 entry=$3 url error err
   local prompt="AGENTS.md を読み、そのルールに従うこと。次のコマンドでプラグインをインストールすること。
@@ -32,12 +33,19 @@ claude plugin marketplace add $repo
 claude plugin install sheep@cc-farm
 その後、/sheep:$skill $target を実行すること。"
   err=$(mktemp)
+  origin=$(git branch --show-current)
+  if [ "$skill" != graze ] && ! gh pr checkout "$target" >"$err" 2>&1; then
+    failed+=("$(jq -c --rawfile error "$err" '. + {error: ("対象 PR のブランチをチェックアウトできなかった: " + $error)}' <<<"$entry")")
+    rm -f "$err"
+    return
+  fi
   if url=$("$script_dir/dispatch.sh" "$prompt" 2>"$err"); then
     dispatched+=("$(jq -c --arg url "$url" '. + {url: $url}' <<<"$entry")")
   else
     error=$(cat "$err")
     failed+=("$(jq -c --arg error "$error" '. + {error: $error}' <<<"$entry")")
   fi
+  [ -z "$origin" ] || git checkout -q "$origin"
   rm -f "$err"
 }
 
