@@ -8,13 +8,12 @@ argument-hint: "[PR番号またはURL]"
 
 - changes requested のレビューコメントに対応し、PR を更新するスキル。
 - 実装から CI 監視までは /sheep:implement に委譲する。
-- 進め方は graze と対称にする。
 
 ## 引数
 
 - pr（必須）: 現在のリポジトリの PR 番号または URL。$ARGUMENTS で受け取る。
 - 対象の Issue は PR から特定する。
-- pr が無い場合は、他のことをする前にまず聞く。
+- pr が無い、または不正な場合は、聞かずに終了する。
 
 ## 手順
 
@@ -29,14 +28,31 @@ argument-hint: "[PR番号またはURL]"
 
    - 対象が無い場合は、何も変更せずに終了する。
 3. 着手
-   - 次のスクリプトで、PR のブランチをチェックアウトし、Issue を in-progress にする。Issue 番号が出力される。
+   - 次のスクリプトで、PR のブランチをチェックアウトし、Issue を in-progress にし、取り込む依存先の PR を決める。
+   - マージ先が closed になった依存先のブランチであれば、マージ先を既定ブランチに付け替える。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <pr>
+
+     return { issue: Issue 番号, base: PRのマージ先, dependencies: [{ issue, pr, branch, base }]（open な依存先の PR） }
      ```
 
 4. 実装
-   - 対象スレッドのファイル、行、コメント本文からタスクを組み立て、--pr に PR 番号を付けて /sheep:implement を呼び出す。
+   - 次のスクリプトで、Issue と依存先の内容を JSON にまとめる。
+
+     ```
+     ${CLAUDE_SKILL_DIR}/scripts/context.sh <issue>
+
+     return { issue: { number, title, body }, dependencies: [{ issue: { number, title, body }, pr: { number, branch, title, body } }] }
+     ```
+
+   - 対象スレッドのファイル、行、コメント本文と context.sh の出力からタスクを組み立てる。
+   - 次の形式で /sheep:implement を呼び出す。
+
+     ```
+     /sheep:implement --pr <pr> --base <base> --upstream <dependencies の各ブランチ> <タスク>
+     ```
+
    - 結果が success の場合は、手順 5 に進む。
    - 結果が stopped の場合は、次のコマンドで止まって終了する。reason と detail を理由に書く。
 

@@ -9,6 +9,6 @@ current=$(gh api "repos/{owner}/{repo}/issues/$issue/labels" --paginate --jq ".[
 gh api -X POST "repos/{owner}/{repo}/issues/$issue/labels" -f "labels[]=$target" > /dev/null
 while IFS= read -r label; do
   if [ -n "$label" ] && [ "$label" != "$target" ]; then
-    gh api -X DELETE "repos/{owner}/{repo}/issues/$issue/labels/$label" > /dev/null
+    gh api -X DELETE "repos/{owner}/{repo}/issues/$issue/labels/${label//:/%3A}" > /dev/null
   fi
 done <<< "$current"

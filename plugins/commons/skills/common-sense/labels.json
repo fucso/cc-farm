@@ -5,7 +5,7 @@
   },
   {
     "name": "farm:status:blocked",
-    "description": "open な blocker があり、着手できない状態。"
+    "description": "closed でも in-review でもない blocker があり、着手できない状態。"
   },
   {
     "name": "farm:status:in-progress",
