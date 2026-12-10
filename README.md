@@ -42,8 +42,19 @@
 ```
 
 - farm を導入するリポジトリ（field 🌱）に、farm の運用に必要なラベル（farm:status: と farm:detail:）を登録する。
-- 作成・更新するラベルの変更計画を、確認を待たずに適用し、適用した差分を shepherd 🧑‍🌾 に報告する。
+- 作成・更新するラベルを、確認を待たずに適用し、適用した差分を shepherd 🧑‍🌾 に報告する。
 - 既にあるラベルは、名前の大文字小文字と説明を定義に合わせる。何度実行しても同じ状態に収束する。
+
+### fold 🐕
+
+```
+/collie:fold <issue番号>
+```
+
+- farm 外で起票された既存の Issue を1件、farm の管理下に取り込む。
+- 提案（詳細度、ステータス、作り直すかどうか、紐付いている open な PR）を提示し、shepherd 🧑‍🌾 の回答に従ってラベル付けと作り直しを行う。取り込まないという回答もできる。
+- 作り直した場合、元の Issue は closed（not planned）になり、作り直した Issue へのリンクが残る。
+- fence 🐕 は、ラベルの登録後に、farm のラベルが無い open な Issue を1件ずつ fold に渡す。
 
 ### roundup 🐕
 
@@ -51,7 +62,7 @@
 /collie:roundup
 ```
 
-- GitHub の状態を1回スキャンし、graze と mend の dispatch、ready から blocked への付け替えを行う。
+- GitHub の状態を1回スキャンし、graze、mend、trail の dispatch、ready から blocked への付け替えを行う。
 - 閾値を超えて止まっている in-progress と、needs-human の一覧を shepherd 🧑‍🌾 に報告する。
 
 ### mend 🐑
@@ -62,3 +73,12 @@
 
 - changes requested のレビューコメントに対応し、各スレッドに種別マーカー付きで返信し、レビュー待ち（farm:status:in-review）に戻す。
 - 質問の返信がある場合は、人間の判断待ち（farm:status:needs-human）にする。
+
+### trail 🐑
+
+```
+/sheep:trail <PR番号>
+```
+
+- 他の PR のマージで base より behind になった PR に base を取り込み、コンフリクトの解消と CI のパスまで進め、レビュー待ち（farm:status:in-review）に戻す。
+- 解消できない場合は、人間の判断待ち（farm:status:needs-human）にする。
