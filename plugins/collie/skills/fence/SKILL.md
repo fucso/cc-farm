@@ -6,6 +6,7 @@ description: farm の運用に必要なラベルを、現在のリポジトリ�
 # fence
 
 - farm の運用に必要なラベルを、現在のリポジトリに作成し、説明を定義に合わせるスキル。
+- ラベルの登録後に、farm のラベルが無い既存の Issue を取り込む。
 
 ## 前提
 
@@ -13,21 +14,20 @@ description: farm の運用に必要なラベルを、現在のリポジトリ�
 
 ## 手順
 
-1. 変更計画の作成
-   - 次のスクリプトを実行し、出力をファイルに保存する。作成するラベル（create）と、名前と説明を更新するラベル（update）が JSON で出力される。
+1. ラベルの登録
+   - 次のスクリプトを実行する。作成したラベル（create）と、名前と説明を更新したラベル（update）が JSON で出力される。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/sync.sh
      ```
 
-   - create と update がどちらも空の場合は、変更なしと報告して終了する。
-2. 適用
-   - 変更計画のファイルを渡して、次のスクリプトを実行する。
+2. 既存の Issue の取り込み
+   - 次のスクリプトで、farm のラベルが無い open な Issue の番号を取得する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/sync.sh --apply <plan-file>
+     ${CLAUDE_SKILL_DIR}/scripts/unmanaged.sh
      ```
 
-   - 失敗した場合は、手順 1 からやり直す。
+   - 各番号について、その番号を引数に /collie:fold を1件ずつ呼び出す。
 3. 報告
    - 適用した差分（作成・更新したラベル）を報告する。
