@@ -17,17 +17,26 @@ unready_blockers() {
     --jq '[.[] | select(.state == "open" and all(.labels[]; .name != "farm:status:in-review"))] | length' | jq -s 'add // 0'
 }
 
+# dispatch <skill> <target> <結果に載せる JSON>
 dispatch() {
-  local skill=$1 target=$2
+  local skill=$1 target=$2 entry=$3 url error err
   local prompt="AGENTS.md を読み、そのルールに従うこと。次のコマンドでプラグインをインストールすること。
 claude plugin marketplace add michael-denyer/pstack-claude
 claude plugin marketplace add $repo
 claude plugin install sheep@cc-farm
 その後、/sheep:$skill $target を実行すること。"
-  claude --cloud "$prompt" >&2
+  err=$(mktemp)
+  if url=$("$script_dir/dispatch.sh" "$prompt" 2>"$err"); then
+    dispatched+=("$(jq -c --arg url "$url" '. + {url: $url}' <<<"$entry")")
+  else
+    error=$(cat "$err")
+    failed+=("$(jq -c --arg error "$error" '. + {error: $error}' <<<"$entry")")
+  fi
+  rm -f "$err"
 }
 
 dispatched=()
+failed=()
 relabeled=()
 stalled=()
 
@@ -36,15 +45,13 @@ for n in $(issues_with ready); do
     "$script_dir/swap-label.sh" "$n" status blocked
     relabeled+=("{\"issue\":$n,\"to\":\"blocked\"}")
   else
-    dispatch graze "$n"
-    dispatched+=("{\"skill\":\"graze\",\"issue\":$n}")
+    dispatch graze "$n" "{\"skill\":\"graze\",\"issue\":$n}"
   fi
 done
 
 for n in $(issues_with blocked); do
   if [ "$(unready_blockers "$n")" -eq 0 ]; then
-    dispatch graze "$n"
-    dispatched+=("{\"skill\":\"graze\",\"issue\":$n}")
+    dispatch graze "$n" "{\"skill\":\"graze\",\"issue\":$n}"
   fi
 done
 
@@ -52,8 +59,7 @@ for n in $(issues_with in-review); do
   pr=$(gh pr list --state open --json number,closingIssuesReferences \
     --jq "[.[] | select(any(.closingIssuesReferences[]; .number == $n)) | .number][0] // empty")
   if [ -n "$pr" ] && [ "$("$script_dir/threads.sh" "$pr" | jq length)" -gt 0 ]; then
-    dispatch mend "$pr"
-    dispatched+=("{\"skill\":\"mend\",\"issue\":$n,\"pr\":$pr}")
+    dispatch mend "$pr" "{\"skill\":\"mend\",\"issue\":$n,\"pr\":$pr}"
   fi
 done
 
@@ -70,7 +76,8 @@ needs_human=$(issues_with needs-human | jq -s .)
 join() { local IFS=,; echo "[$*]"; }
 jq -n \
   --argjson dispatched "$(join "${dispatched[@]}")" \
+  --argjson failed "$(join "${failed[@]}")" \
   --argjson relabeled "$(join "${relabeled[@]}")" \
   --argjson stalled "$(join "${stalled[@]}")" \
   --argjson needsHuman "$needs_human" \
-  '{dispatched: $dispatched, relabeled: $relabeled, stalledInProgress: $stalled, needsHuman: $needsHuman}'
+  '{dispatched: $dispatched, failed: $failed, relabeled: $relabeled, stalledInProgress: $stalled, needsHuman: $needsHuman}'

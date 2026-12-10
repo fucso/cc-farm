@@ -11,7 +11,7 @@ description: GitHub の状態を見て、graze と mend の dispatch とラベ�
 
 - commons プラグインがインストールされていて、/commons:common-sense が使えること。
 - gh と jq が利用可能で、認証済みであること。
-- claude の `--cloud` オプションが使えること。
+- claude の `--cloud` オプションと、疑似端末を割り当てる script コマンドが使えること。
 - farm:status: のラベルがリポジトリに存在すること。
 
 ## 手順
@@ -27,7 +27,8 @@ description: GitHub の状態を見て、graze と mend の dispatch とラベ�
 
 3. 報告
    - 結果を shepherd に報告する。
-     - dispatched: dispatch したもの
+     - dispatched: dispatch したもの（セッションの URL を含む）
+     - failed: dispatch に失敗したもの（原因を含む）
      - relabeled: ラベルを付け替えたもの
      - stalledInProgress: 閾値（thresholds.json）を超えて止まっている in-progress
      - needsHuman: 人間の判断待ちのもの
