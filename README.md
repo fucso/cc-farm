@@ -45,7 +45,7 @@
 /farm:collie-fence
 ```
 
-- farm を導入するリポジトリ（field 🌱）に、farm の運用に必要なラベル（farm:status: と farm:detail:）を登録する。
+- farm を導入するリポジトリ（field 🌱）に、farm の運用に必要なラベル（farm:status:、farm:detail:、farm:kind:）を登録する。
 - 作成・更新するラベルを、確認を待たずに適用し、適用した差分を shepherd 🧑‍🌾 に報告する。
 - 既にあるラベルは、名前の大文字小文字と説明を定義に合わせる。何度実行しても同じ状態に収束する。
 
@@ -76,7 +76,8 @@
 ```
 
 - 全 open Issue を詳細度とステータスで集計し、件数を shepherd 🧑‍🌾 に報告する。
-- 調査待ち（farm:status:needs-investigation）の Issue すべてに、調査（sniff）を dispatch する。
+- 調査待ち（farm:status:needs-investigation）の Issue すべてに、調査を dispatch する。
+  - 構想 Issue（farm:kind:concept）は survey に、それ以外は sniff に dispatch する。
 - 閾値を超えて調査中のまま止まっている Issue と、提案済み（farm:status:proposed）の muster 待ちの Issue を報告する。
 
 ### mend 🐑
@@ -97,6 +98,16 @@
 - 実装に着手できないレベルの Issue（idea / draft）を調べ、結果を提案コメントとして残し、提案済み（farm:status:proposed）にする。
 - 到達できる一番上のゴールを狙う。ゴールは、方針提案、調査報告、質問リストの3つ。
 - Issue 本文の書き換えと実装はしない。
+
+### survey 🐑
+
+```
+/farm:sheep-survey <構想issue番号>
+```
+
+- 構想 Issue（farm:kind:concept）の現状を、実装・マージ済み PR・既存のタスク Issue と照らして把握する。
+- カバレッジ対応表とタスク分割案を提案コメントとして残し、提案済み（farm:status:proposed）にする。
+- タスク Issue の起票、構想 Issue 本文の書き換え、ready 化はしない。
 
 ### trail 🐑
 

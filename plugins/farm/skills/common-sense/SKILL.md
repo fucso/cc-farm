@@ -58,6 +58,15 @@ stateDiagram-v2
   - investigating の Issue は、shepherd が触らない。
   - 「やらないほうがよい」という結論も、提案として出し、proposed にする。
 
+## 構想 Issue
+
+- 構想・マイルストーンの Issue は、種別ラベル farm:kind:concept で、タスク Issue と分ける。
+  - 種別ラベルの定義は kind-labels.json にある。
+- 構想 Issue は、複数のタスクにまたがり、閉じない。
+- farm:detail: ラベルは付けない。ready にする対象ではないため。
+- ステータスのライフサイクルは、調査系（needs-investigation / investigating / proposed）と共通。
+- 調査の dispatch 先は、構想 Issue なら survey、それ以外は sniff。
+
 ## Issue と PR の紐付け
 
 - ブランチは、可能であれば Issue に紐付けて作成する。
@@ -87,7 +96,7 @@ stateDiagram-v2
     <!-- farm:<スキル>:<種別> -->
     ```
 
-  - 種別は、書いたスキルが定める（例: graze の needs-human、mend の fixed / not-fixed / question / needs-human、trail の needs-human、sheep-sniff の proposal）。
+  - 種別は、書いたスキルが定める（例: graze の needs-human、mend の fixed / not-fixed / question / needs-human、trail の needs-human、sheep-sniff と sheep-survey の proposal）。
 
 ## 経緯の置き場所
 

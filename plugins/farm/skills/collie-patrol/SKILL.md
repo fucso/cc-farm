@@ -5,7 +5,7 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
 
 # patrol
 
-- 全 open Issue の状態を1回確認し、調査待ちの Issue に調査を dispatch して終了するスキル。
+- 全 open Issue の状態を1回確認し、調査待ちの Issue に調査（sniff または survey）を dispatch して終了するスキル。
 
 ## 前提
 
@@ -42,7 +42,9 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
 flowchart TD
     A[全 open Issue を取得] --> B[詳細度とステータスで集計]
     A --> C{ステータス}
-    C -->|needs-investigation| D[調査を dispatch して investigating に付け替え]
+    C -->|needs-investigation| G{farm:kind:concept}
+    G -->|あり| H[survey を dispatch して investigating に付け替え]
+    G -->|なし| D[sniff を dispatch して investigating に付け替え]
     C -->|investigating| E{閾値を超えて変化なし}
     E -->|はい| F[報告対象]
     C -->|proposed| F

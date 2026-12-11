@@ -10,16 +10,16 @@ now=$(date +%s)
 issues=$(gh api "repos/$repo/issues?state=open" --paginate --jq '.[] | select(has("pull_request") | not) | {number, labels: [.labels[].name]}' | jq -s .)
 
 
-# dispatch <issue>
+# dispatch <issue> <skill>
 # dispatch に成功したら、調査中に付け替える。再実行しても同じ Issue を重ねて dispatch しないための印になる。
 dispatch() {
-  local n=$1 url err error
+  local n=$1 skill=$2 url err error
   local prompt="AGENTS.md を読み、そのルールに従うこと。次のコマンドでプラグインをインストールすること。
 claude plugin marketplace add michael-denyer/pstack-claude
 claude plugin marketplace add $repo
 claude plugin install farm@cc-farm
-その後、/farm:sheep-sniff $n を実行すること。
-スキルを起動できなかった場合は、plugins/farm/skills/sheep-sniff/SKILL.md を辿り、その手順を最後まで実行すること。"
+その後、/farm:$skill $n を実行すること。
+スキルを起動できなかった場合は、plugins/farm/skills/$skill/SKILL.md を辿り、その手順を最後まで実行すること。"
   err=$(mktemp)
   if url=$("$script_dir/dispatch.sh" "$prompt" 2>"$err"); then
     "$script_dir/swap-label.sh" "$n" status investigating
@@ -35,8 +35,12 @@ dispatched=()
 failed=()
 stuck=()
 
-for n in $(jq -r '.[] | select(.labels | index("farm:status:needs-investigation")) | .number' <<<"$issues"); do
-  dispatch "$n"
+for n in $(jq -r '.[] | select(.labels | index("farm:status:needs-investigation")) | select(.labels | index("farm:kind:concept") | not) | .number' <<<"$issues"); do
+  dispatch "$n" sheep-sniff
+done
+
+for n in $(jq -r '.[] | select(.labels | index("farm:status:needs-investigation")) | select(.labels | index("farm:kind:concept")) | .number' <<<"$issues"); do
+  dispatch "$n" sheep-survey
 done
 
 for n in $(jq -r '.[] | select(.labels | index("farm:status:investigating")) | .number' <<<"$issues"); do
