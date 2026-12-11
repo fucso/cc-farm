@@ -26,6 +26,9 @@ stateDiagram-v2
     state "farm:status:in-review" as in_review
     state "farm:status:needs-human" as needs_human
     state "farm:status:blocked" as blocked
+    state "farm:status:needs-investigation" as needs_investigation
+    state "farm:status:investigating" as investigating
+    state "farm:status:proposed" as proposed
     [*] --> ready: muster が起票、または fold が取り込み
     [*] --> in_review: fold が open な PR を持つ Issue を取り込み
     ready --> in_progress: graze が着手
@@ -37,6 +40,10 @@ stateDiagram-v2
     in_review --> [*]: マージして closed（completed）= done
     ready --> blocked: closed でも in-review でもない blocker がある
     blocked --> in_progress: blocker がすべて closed または in-review になり、graze が着手
+    [*] --> needs_investigation: shepherd が調査を依頼
+    needs_investigation --> investigating: sniff が着手
+    investigating --> proposed: sniff が提案を投稿して終了
+    investigating --> needs_human: 人間の判断が要る問題を検出
 ```
 
 - ready に遷移するのは muster と fold だけ。
@@ -45,6 +52,11 @@ stateDiagram-v2
 - changes requested は、in-review の Issue で mend の対象スレッドが1件以上あることから、roundup が検出する。
 - behind は、in-review の Issue の PR のブランチが base より遅れていることから、roundup が検出する。ただし mend の対象スレッドがある場合は、mend を先に dispatch する。
 - in-progress の Issue は、shepherd が触らない。
+- 調査系（needs-investigation / investigating / proposed）は、実装系と並行する。
+  - needs-investigation は、sniff の dispatch 待ちであり、shepherd が調査を依頼する印でもある。
+  - ラベルのない draft は、調査の対象にしない。
+  - investigating の Issue は、shepherd が触らない。
+  - 「やらないほうがよい」という結論も、提案として出し、proposed にする。
 
 ## Issue と PR の紐付け
 
@@ -75,7 +87,7 @@ stateDiagram-v2
     <!-- farm:<スキル>:<種別> -->
     ```
 
-  - 種別は、書いたスキルが定める（例: graze の needs-human、mend の fixed / not-fixed / question / needs-human、trail の needs-human）。
+  - 種別は、書いたスキルが定める（例: graze の needs-human、mend の fixed / not-fixed / question / needs-human、trail の needs-human、sheep-sniff の proposal）。
 
 ## 経緯の置き場所
 
