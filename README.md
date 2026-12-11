@@ -69,6 +69,16 @@
 - GitHub の状態を1回スキャンし、graze、mend、trail の dispatch、ready から blocked への付け替えを行う。
 - 閾値を超えて止まっている in-progress と、needs-human の一覧を shepherd 🧑‍🌾 に報告する。
 
+### patrol 🐕
+
+```
+/farm:collie-patrol
+```
+
+- 全 open Issue を詳細度とステータスで集計し、件数を shepherd 🧑‍🌾 に報告する。
+- 調査待ち（farm:status:needs-investigation）の Issue すべてに、調査（sniff）を dispatch する。
+- 閾値を超えて調査中のまま止まっている Issue と、提案済み（farm:status:proposed）の muster 待ちの Issue を報告する。
+
 ### mend 🐑
 
 ```
