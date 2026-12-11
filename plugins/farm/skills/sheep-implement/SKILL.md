@@ -1,5 +1,5 @@
 ---
-name: implement
+name: sheep-implement
 description: 渡されたタスクを実装し、自己レビューして push し、必要なら PR を作成して CI を監視する。実装の進め方は pstack の poteto-mode に、自己レビューは interrogate に委譲する。マージはしない。
 argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブランチ>]... <タスク>"
 ---

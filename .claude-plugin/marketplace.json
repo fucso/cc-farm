@@ -8,19 +8,9 @@
   ],
   "plugins": [
     {
-      "name": "commons",
-      "source": "./plugins/commons",
-      "description": "共有規約用プラグイン。"
-    },
-    {
-      "name": "collie",
-      "source": "./plugins/collie",
-      "description": "マネージャー用プラグイン。"
-    },
-    {
-      "name": "sheep",
-      "source": "./plugins/sheep",
-      "description": "ワーカー用プラグイン。"
+      "name": "farm",
+      "source": "./plugins/farm",
+      "description": "farm のワークフロー全体のプラグイン。役割の区別はスキル名の名前空間で表す。"
     }
   ]
 }

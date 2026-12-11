@@ -1,13 +1,13 @@
 ---
-name: trail
-description: PR のブランチに main を取り込み、コンフリクトの解消と CI のパスまで進める。他の PR のマージで behind になった PR の追従を頼まれたときに使う（例: "/sheep:trail 12"、"PR #12 に main を取り込んで"）。実装の進め方は pstack の poteto-mode に、自己レビューは interrogate に委譲する。マージはしない。
+name: sheep-trail
+description: PR のブランチに main を取り込み、コンフリクトの解消と CI のパスまで進める。他の PR のマージで behind になった PR の追従を頼まれたときに使う（例: "/farm:sheep-trail 12"、"PR #12 に main を取り込んで"）。実装の進め方は pstack の poteto-mode に、自己レビューは interrogate に委譲する。マージはしない。
 argument-hint: "[PR番号またはURL]"
 ---
 
 # trail
 
 - PR のブランチに main を取り込み、PR を main に追従させるスキル。
-- 実装から CI 監視までは /sheep:implement に委譲する。
+- 実装から CI 監視までは /farm:sheep-implement に委譲する。
 
 ## 引数
 
@@ -18,7 +18,7 @@ argument-hint: "[PR番号またはURL]"
 ## 手順
 
 1. 規約の把握
-   - /commons:common-sense を呼び出し、farm の規約と状態の流れを把握する。
+   - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. 着手
    - 次のスクリプトで、PR のブランチをチェックアウトし、Issue を in-progress にし、PR のマージ先を決める。
 
@@ -43,10 +43,10 @@ argument-hint: "[PR番号またはURL]"
      - コンフリクトの解消と、マージされた変更への追従（ビルドや CI の失敗の修正）だけを行う。
      - 変更の範囲は、base を取り込むために必要なものだけにする。
      - レビューコメントへの対応はしない。
-   - 次の形式で /sheep:implement を呼び出す。
+   - 次の形式で /farm:sheep-implement を呼び出す。
 
      ```
-     /sheep:implement --pr <pr> --base <base> <タスク>
+     /farm:sheep-implement --pr <pr> --base <base> <タスク>
      ```
 
    - 結果が success の場合は、手順 4 に進む。

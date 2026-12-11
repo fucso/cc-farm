@@ -1,13 +1,13 @@
 ---
-name: mend
-description: changes requested のレビューコメントに対応して、PR を修正する。レビューコメントへの対応を頼まれたときに使う（例: "/sheep:mend 12"、"PR #12 のレビューに対応して"）。実装の進め方は pstack の poteto-mode に、自己レビューは interrogate に委譲する。マージはしない。
+name: sheep-mend
+description: changes requested のレビューコメントに対応して、PR を修正する。レビューコメントへの対応を頼まれたときに使う（例: "/farm:sheep-mend 12"、"PR #12 のレビューに対応して"）。実装の進め方は pstack の poteto-mode に、自己レビューは interrogate に委譲する。マージはしない。
 argument-hint: "[PR番号またはURL]"
 ---
 
 # mend
 
 - changes requested のレビューコメントに対応し、PR を更新するスキル。
-- 実装から CI 監視までは /sheep:implement に委譲する。
+- 実装から CI 監視までは /farm:sheep-implement に委譲する。
 
 ## 引数
 
@@ -18,7 +18,7 @@ argument-hint: "[PR番号またはURL]"
 ## 手順
 
 1. 規約の把握
-   - /commons:common-sense を呼び出し、farm の規約と状態の流れを把握する。
+   - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. 対象スレッドの取得
    - 次のスクリプトで、対応対象のスレッドを JSON で取得する。
 
@@ -48,10 +48,10 @@ argument-hint: "[PR番号またはURL]"
      ```
 
    - 対象スレッドのファイル、行、コメント本文と context.sh の出力からタスクを組み立てる。
-   - 次の形式で /sheep:implement を呼び出す。
+   - 次の形式で /farm:sheep-implement を呼び出す。
 
      ```
-     /sheep:implement --pr <pr> --base <base> --upstream <dependencies の各ブランチ> <タスク>
+     /farm:sheep-implement --pr <pr> --base <base> --upstream <dependencies の各ブランチ> <タスク>
      ```
 
    - 結果が success の場合は、手順 5 に進む。

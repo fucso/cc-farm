@@ -10,17 +10,21 @@
 ```
 /plugin marketplace add fucso/cc-farm
 /plugin marketplace add michael-denyer/pstack-claude
-/plugin install sheep@cc-farm
-/plugin install collie@cc-farm
+/plugin install farm@cc-farm
 ```
 
-- sheep 🐑 は commons（共有規約）と pstack（poteto-mode）に依存している。plugin.json の dependencies で宣言しているため、sheep のインストール時に両方が自動でインストールされる。
+- farm は、ワーカー（sheep 🐑）、マネージャー（collie 🐕）、共有規約（commons 🌾）の3つの役割を1つのプラグインにまとめている。
+- 役割の区別はスキル名で表す。
+  - ワーカー用: `farm:sheep-<skill>`
+  - マネージャー用: `farm:collie-<skill>`
+  - 共有規約: `farm:<skill>`
+- farm は pstack（poteto-mode）に依存している。plugin.json の dependencies で宣言しているため、farm のインストール時に自動でインストールされる。
 - 自動インストールには、依存先の marketplace を先に追加しておくことと、cc-farm 側の marketplace.json で allowCrossMarketplaceDependenciesOn に pstack-claude を許可していることが必要。
 
 ## 使い方
 
 ```
-/collie:muster <テーマまたはissue番号>
+/farm:collie-muster <テーマまたはissue番号>
 ```
 
 - collie 🐕 が、エージェントと対話して Issue を起票・更新する。
@@ -28,17 +32,17 @@
 - ready のときは farm:status:ready も付く。
 
 ```
-/sheep:graze <issue番号>
+/farm:sheep-graze <issue番号>
 ```
 
 - Issue を読み、poteto-mode で実装し、interrogate で自己レビューし、ドラフトのプルリクエストを作成し、CI を見て、レビュー待ち（farm:status:in-review）にする。
-- 規約は commons 🌾 の common-sense スキルが、Issue の設計規約は issue-design スキルが定義している。
+- 規約は 共有規約 🌾 の common-sense スキルが、Issue の設計規約は issue-design スキルが定義している。
 - マージはしない。それは shepherd 🧑‍🌾（羊飼い）の仕事である。
 
 ### fence 🐕
 
 ```
-/collie:fence
+/farm:collie-fence
 ```
 
 - farm を導入するリポジトリ（field 🌱）に、farm の運用に必要なラベル（farm:status: と farm:detail:）を登録する。
@@ -48,7 +52,7 @@
 ### fold 🐕
 
 ```
-/collie:fold <issue番号>
+/farm:collie-fold <issue番号>
 ```
 
 - farm 外で起票された既存の Issue を1件、farm の管理下に取り込む。
@@ -59,7 +63,7 @@
 ### roundup 🐕
 
 ```
-/collie:roundup
+/farm:collie-roundup
 ```
 
 - GitHub の状態を1回スキャンし、graze、mend、trail の dispatch、ready から blocked への付け替えを行う。
@@ -68,7 +72,7 @@
 ### mend 🐑
 
 ```
-/sheep:mend <PR番号>
+/farm:sheep-mend <PR番号>
 ```
 
 - changes requested のレビューコメントに対応し、各スレッドに種別マーカー付きで返信し、レビュー待ち（farm:status:in-review）に戻す。
@@ -77,7 +81,7 @@
 ### trail 🐑
 
 ```
-/sheep:trail <PR番号>
+/farm:sheep-trail <PR番号>
 ```
 
 - 他の PR のマージで base より behind になった PR に base を取り込み、コンフリクトの解消と CI のパスまで進め、レビュー待ち（farm:status:in-review）に戻す。

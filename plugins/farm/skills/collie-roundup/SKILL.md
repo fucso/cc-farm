@@ -1,6 +1,6 @@
 ---
-name: roundup
-description: GitHub の状態を見て、graze、mend、trail の dispatch とラベルの付け替えを行う。単発実行で、必要な処理を済ませて終了する。dispatch の実行を頼まれたときに使う（例: "/collie:roundup"、"roundup して"）。
+name: collie-roundup
+description: GitHub の状態を見て、graze、mend、trail の dispatch とラベルの付け替えを行う。単発実行で、必要な処理を済ませて終了する。dispatch の実行を頼まれたときに使う（例: "/farm:collie-roundup"、"roundup して"）。
 ---
 
 # roundup
@@ -9,7 +9,7 @@ description: GitHub の状態を見て、graze、mend、trail の dispatch と�
 
 ## 前提
 
-- commons プラグインがインストールされていて、/commons:common-sense が使えること。
+- farm プラグインがインストールされていて、/farm:common-sense が使えること。
 - gh と jq が利用可能で、認証済みであること。
 - claude の `--cloud` オプションと、疑似端末を割り当てる script コマンドが使えること。
 - farm:status: のラベルがリポジトリに存在すること。
@@ -17,7 +17,7 @@ description: GitHub の状態を見て、graze、mend、trail の dispatch と�
 ## 手順
 
 1. 規約の把握
-   - /commons:common-sense を呼び出し、farm の規約と状態の流れを把握する。
+   - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. スキャンと実行
    - 次のスクリプトを実行する。結果は JSON で出力される。
 
