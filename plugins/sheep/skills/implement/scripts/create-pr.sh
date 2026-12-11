@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 現在のブランチからドラフトの PR を作成し、番号を出力する。
+# 現在のブランチからドラフトの PR を base あてに作成し、番号を出力する。
 # 使い方: create-pr.sh <base> <title> <body-file>
 set -euo pipefail
 base=$1
