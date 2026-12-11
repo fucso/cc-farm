@@ -1,6 +1,6 @@
 ---
-name: fence
-description: farm の運用に必要なラベルを、現在のリポジトリに登録する。farm を導入するリポジトリの初期設定を頼まれたときに使う（例: "/collie:fence"、"このリポジトリに farm のラベルを作って"）。
+name: collie-fence
+description: farm の運用に必要なラベルを、現在のリポジトリに登録する。farm を導入するリポジトリの初期設定を頼まれたときに使う（例: "/farm:collie-fence"、"このリポジトリに farm のラベルを作って"）。
 ---
 
 # fence
@@ -28,6 +28,6 @@ description: farm の運用に必要なラベルを、現在のリポジトリ�
      ${CLAUDE_SKILL_DIR}/scripts/unmanaged.sh
      ```
 
-   - 各番号について、その番号を引数に /collie:fold を1件ずつ呼び出す。
+   - 各番号について、その番号を引数に /farm:collie-fold を1件ずつ呼び出す。
 3. 報告
    - 適用した差分（作成・更新したラベル）を報告する。

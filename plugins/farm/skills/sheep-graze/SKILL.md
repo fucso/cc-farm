@@ -1,13 +1,13 @@
 ---
-name: graze
-description: GitHub Issue を1件実装してプルリクエストを作成する。このリポジトリの特定の Issue への着手を頼まれたときに使う（例: "/sheep:graze 12"、"issue #12 を graze して"）。実装の進め方は pstack の poteto-mode に、自己レビューは interrogate に委譲する。マージはしない。
+name: sheep-graze
+description: GitHub Issue を1件実装してプルリクエストを作成する。このリポジトリの特定の Issue への着手を頼まれたときに使う（例: "/farm:sheep-graze 12"、"issue #12 を graze して"）。実装の進め方は pstack の poteto-mode に、自己レビューは interrogate に委譲する。マージはしない。
 argument-hint: "[issue番号またはURL]"
 ---
 
 # graze
 
 - GitHub Issue を1件読み、実装して、プルリクエストを作成するスキル。
-- 実装から CI 監視までは /sheep:implement に委譲し、このスキルは入口・出口・ガードレールだけを持つ。
+- 実装から CI 監視までは /farm:sheep-implement に委譲し、このスキルは入口・出口・ガードレールだけを持つ。
 
 ## 引数
 
@@ -17,7 +17,7 @@ argument-hint: "[issue番号またはURL]"
 ## 手順
 
 1. 規約の把握
-   - /commons:common-sense を呼び出し、farm の規約と状態の流れを把握する。
+   - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. Issue の確認
    - 次のコマンドで Issue を取得し、タイトルと本文をタスクとして扱う。
 
@@ -46,10 +46,10 @@ argument-hint: "[issue番号またはURL]"
      return { issue: { number, title, body }, dependencies: [{ issue: { number, title, body }, pr: { number, branch, title, body } }] }
      ```
 
-   - 次の形式で /sheep:implement を呼び出す。
+   - 次の形式で /farm:sheep-implement を呼び出す。
 
      ```
-     /sheep:implement --base <base> --upstream <dependencies の各ブランチ> <context.sh の出力>
+     /farm:sheep-implement --base <base> --upstream <dependencies の各ブランチ> <context.sh の出力>
      ```
 
    - 結果が success の場合は、手順 5 に進む。

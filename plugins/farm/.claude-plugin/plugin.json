@@ -1,0 +1,14 @@
+{
+  "name": "farm",
+  "version": "0.1.0",
+  "description": "cc-farm のプラグイン。ワーカー（sheep）、マネージャー（collie）、共有規約の3つの役割をスキル名の名前空間で分ける。",
+  "author": {
+    "name": "fucso"
+  },
+  "dependencies": [
+    {
+      "name": "pstack",
+      "marketplace": "pstack-claude"
+    }
+  ]
+}

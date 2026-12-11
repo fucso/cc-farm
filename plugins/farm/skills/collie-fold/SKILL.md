@@ -1,6 +1,6 @@
 ---
-name: fold
-description: 既存の GitHub Issue を1件、farm の管理下に取り込む。farm 外で起票された Issue にラベルを付けたい、または farm 用に作り直したいときに使う（例: "/collie:fold 3"、"Issue #3 を farm に取り込んで"）。
+name: collie-fold
+description: 既存の GitHub Issue を1件、farm の管理下に取り込む。farm 外で起票された Issue にラベルを付けたい、または farm 用に作り直したいときに使う（例: "/farm:collie-fold 3"、"Issue #3 を farm に取り込んで"）。
 argument-hint: "<issue番号>"
 ---
 
@@ -15,13 +15,13 @@ argument-hint: "<issue番号>"
 
 ## 前提
 
-- commons プラグインがインストールされていて、/commons:issue-design と /commons:common-sense が使えること。
+- farm プラグインがインストールされていて、/farm:issue-design と /farm:common-sense が使えること。
 - gh と jq が利用可能で、認証済みであること。
 
 ## 手順
 
 1. 規約の把握
-   - /commons:issue-design と /commons:common-sense を呼び出す。
+   - /farm:issue-design と /farm:common-sense を呼び出す。
 2. 分析
    - 次のスクリプトで、対象の Issue の材料を取得する。
 

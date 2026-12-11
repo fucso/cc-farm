@@ -1,6 +1,6 @@
 ---
-name: muster
-description: エージェントと対話して GitHub Issue を起票・更新する。新しい Issue を起こしたいとき、または既存の Issue の続きを考えたいときに使う（例: "/collie:muster 通知機能を追加したい"、"/collie:muster 12"）。ゴールの詳細度は固定せず、アイディアのまま終わってよい。最後に詳細度を評価してラベルを付け替える。
+name: collie-muster
+description: エージェントと対話して GitHub Issue を起票・更新する。新しい Issue を起こしたいとき、または既存の Issue の続きを考えたいときに使う（例: "/farm:collie-muster 通知機能を追加したい"、"/farm:collie-muster 12"）。ゴールの詳細度は固定せず、アイディアのまま終わってよい。最後に詳細度を評価してラベルを付け替える。
 argument-hint: "[テーマまたはissue番号]"
 ---
 
@@ -17,14 +17,14 @@ argument-hint: "[テーマまたはissue番号]"
 
 ## 前提
 
-- commons プラグインがインストールされていて、/commons:issue-design が使えること。
+- farm プラグインがインストールされていて、/farm:issue-design が使えること。
 - pstack プラグイン（michael-denyer/pstack-claude）がインストールされていること。
 - gh が利用可能で、認証済みであること。
 
 ## 手順
 
 1. 規約の把握
-   - /commons:issue-design を呼び出す。
+   - /farm:issue-design を呼び出す。
 2. 入力の把握
    - issue 番号の場合は、次のコマンドで Issue を取得し、現状の内容を把握する。
 
