@@ -22,7 +22,7 @@ argument-hint: "[issue番号またはURL]"
    - 次のスクリプトで、Issue 本文と全コメントを取得する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/read.sh <issue>
+     ${CLAUDE_SKILL_DIR}/scripts/read-issue.sh <issue>
 
      return { issue: { number, title, body, state, labels }, comments: [{ author, created_at, body }] }
      ```

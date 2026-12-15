@@ -7,6 +7,8 @@ argument-hint: "[構想issue番号またはURL]"
 # survey
 
 - 構想 Issue を1件調査し、カバレッジ対応表とタスク分割案を提案コメントとして残すスキル。
+- スコープは、構想に対する現状の整理と、構想の実現までに必要な未定義タスクの提案まで。
+  - 各タスクの内容の詳細化には関与しない。タスクごとの詳細は sniff が扱う。
 - 終了時に Issue を提案済みにする。
 
 ## 引数
@@ -19,48 +21,33 @@ argument-hint: "[構想issue番号またはURL]"
 1. 規約の把握
    - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
    - 提案コメントのタスク分割案は、/farm:issue-design を呼び出して、Issue の規模の規約に従う。
-2. Issue の確認
-   - 次のスクリプトで、構想 Issue の本文と全コメントを取得する。
+2. 着手
+   - 次のスクリプトで、構想 Issue の本文と全コメント、既存のタスク Issue（open / closed）、マージ済み PR を取得し、Issue を調査中にする。
+   - 終了コードが 10 の場合は、対象外の Issue なので、状態を変えずに終了する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/read.sh <issue>
+     ${CLAUDE_SKILL_DIR}/scripts/begin.sh <issue>
 
-     return { issue: { number, title, body, state, labels }, comments: [{ author, created_at, body }] }
+     return { issue: { number, title, body, state, labels }, comments: [{ author, created_at, body }], tasks: [{ number, title, state, state_reason, labels }], mergedPrs: [{ number, title, merged_at }] }
      ```
 
-   - Issue が open でない、または farm:kind:concept でない場合は、状態を変えずに終了する。
-3. 着手
-   - 次のスクリプトを実行する。
-
-     ```
-     ${CLAUDE_SKILL_DIR}/scripts/start.sh <issue>
-     ```
-
-4. 現状の収集
+3. 現状の収集
    - 構想 Issue の本文を、構想と決定事項の正本として読む。
    - 現在の実装（コード）を読む。
-   - 次のスクリプトで、既存のタスク Issue（open / closed）とマージ済み PR を取得する。
-
-     ```
-     ${CLAUDE_SKILL_DIR}/scripts/inventory.sh
-
-     return { tasks: [{ number, title, state, state_reason, labels }], mergedPrs: [{ number, title, merged_at }] }
-     ```
-
    - コメントのうち、過去の survey の提案は、同じ提案を繰り返さないために読む。
-5. 現状の分類
+4. 現状の分類
    - 構想の各要素を、実装済み、タスク Issue で進行中、未カバーのいずれかに分類し、対応表にする。
    - 実装が構想からずれている箇所は、事実として示す。構想が古いのか実装が違うのかは判断せず、人間に返す。
-6. タスク分割案
+5. タスク分割案
    - 未カバーの部分を、1 Issue = 1セッション = 1 PR の規模で分ける。
    - 依存関係と順序を示す。
    - 各タスクについて、タスク化に必要な情報を集める。
      - 事実で埋まるものは、調査して埋める。
      - 判断が要るものは、なぜ聞くか、可能なら選択肢と推奨を添えて質問にする。
-7. 提案コメントの作成
+6. 提案コメントの作成
    - templates/proposal.md に従って本文を作成し、ファイルに保存する。
    - 調査範囲を必ず明記する。
-8. 終わり方
+7. 終わり方
    - 次のスクリプトで、コメントの投稿と提案済みへの付け替えを行う。
 
      ```
