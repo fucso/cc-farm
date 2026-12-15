@@ -1,0 +1,4 @@
+[
+  {"name": "proposal", "description": "タスク分割の提案"},
+  {"name": "needs-human", "description": "人間の判断が要る問題を検出して止まった"}
+]
