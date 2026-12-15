@@ -52,7 +52,7 @@ argument-hint: "[issue番号またはURL]"
      ```
 
    - 結果が success の場合は、手順 5 に進む。
-   - 結果が stopped の場合は、次のコマンドで止まって終了する。reason と detail を理由に書く。
+   - 結果が stopped の場合は、次のスクリプトを実行して終了する。reason と detail を理由に書く。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/stop.sh graze <issue> <理由>

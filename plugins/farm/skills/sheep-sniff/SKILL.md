@@ -68,7 +68,7 @@ argument-hint: "[issue番号またはURL]"
      ${CLAUDE_SKILL_DIR}/scripts/finish-proposal.sh sheep-sniff <issue> <body-file>
      ```
 
-   - 調査を続けられず、人間の判断が要る場合は、提案の代わりに次のスクリプトで止まって終了する。理由を書く。
+   - 調査を続けられず、人間の判断が要る場合は、提案の代わりに次のスクリプトを実行して終了する。理由を書く。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/stop.sh sheep-sniff <issue> <理由>

@@ -50,7 +50,7 @@ argument-hint: "[PR番号またはURL]"
      ```
 
    - 結果が success の場合は、手順 4 に進む。
-   - 結果が stopped の場合、または追従の範囲を超える変更が必要な場合は、次のコマンドで止まって終了する。理由を書く。
+   - 結果が stopped の場合、または追従の範囲を超える変更が必要な場合は、次のスクリプトを実行して終了する。理由を書く。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/stop.sh trail <issue> <理由>

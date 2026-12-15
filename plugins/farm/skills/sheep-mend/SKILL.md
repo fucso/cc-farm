@@ -79,14 +79,14 @@ argument-hint: "[PR番号またはURL]"
      ```
 
    - 結果が success の場合は、手順 7 に進む。
-   - 結果が stopped の場合は、次のコマンドで止まって終了する。reason と detail を理由に書く。
+   - 結果が stopped の場合は、次のスクリプトを実行して終了する。reason と detail を理由に書く。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/stop.sh mend <issue> <理由>
      ```
 
 7. 返信
-   - 各スレッドに、次のスクリプトで返信する。
+   - 各スレッドに、次のスクリプトを実行して返信する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/reply.sh <pr> <commentId> <fixed|not-fixed|question|out-of-scope> <本文>
