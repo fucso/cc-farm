@@ -28,7 +28,7 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
      ```
 
 3. 報告
-   - 結果を shepherd に報告する。
+   - 結果をユーザーに報告する。
      - counts: 詳細度とステータスごとの件数（dispatch 前の集計）
      - dispatched: 調査を dispatch したもの（セッションの URL を含む）
      - failed: dispatch に失敗したもの（原因を含む）
@@ -43,8 +43,8 @@ flowchart TD
     A[全 open Issue を取得] --> B[詳細度とステータスで集計]
     A --> C{ステータス}
     C -->|needs-investigation| G{farm:kind:concept}
-    G -->|あり| H[survey を dispatch して investigating に付け替え]
-    G -->|なし| D[sniff を dispatch して investigating に付け替え]
+    G -->|あり| H[survey を dispatch]
+    G -->|なし| D[sniff を dispatch]
     C -->|investigating| E{閾値を超えて変化なし}
     E -->|はい| F[報告対象]
     C -->|proposed| F
