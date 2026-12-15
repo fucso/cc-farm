@@ -29,7 +29,6 @@ argument-hint: "[issue番号またはURL]"
    - 既にある場合は、重複して着手せず、その旨を報告して止まる。
 3. ブランチ作成と着手
    - 次のスクリプトで、ブランチを作成してチェックアウトし、Issue を in-progress にし、PR のマージ先と依存先の PR を決める。
-   - ブランチを Issue に紐付けられない環境では、紐付けは PR の Closes に任せる。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <issue> <branch>

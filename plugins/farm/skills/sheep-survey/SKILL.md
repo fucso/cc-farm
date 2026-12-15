@@ -51,7 +51,7 @@ argument-hint: "[構想issue番号またはURL]"
    - 次のスクリプトで、コメントの投稿と提案済みへの付け替えを行う。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/finish.sh <issue> <body-file>
+     ${CLAUDE_SKILL_DIR}/scripts/finish-proposal.sh sheep-survey <issue> <body-file>
      ```
 
    - 調査を続けられず、人間の判断が要る場合は、提案の代わりに次のスクリプトで止まって終了する。理由を書く。

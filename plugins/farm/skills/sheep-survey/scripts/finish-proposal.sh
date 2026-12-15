@@ -1,0 +1,1 @@
+../../../../../shared/finish-proposal.sh
