@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PR のブランチをチェックアウトし、対象の Issue を着手状態にして、PR のマージ先を出力する。
-# 作業ブランチが PR のブランチと一致しない場合は、push せずに止まって非ゼロで終了する。
+# 作業ブランチが PR のブランチと一致しない場合は、push せずに止まって終了コード 10 で終了する。
 # 出力: Issue 番号と PR のマージ先（base）の JSON
 # 使い方: start.sh <pr>
 set -euo pipefail

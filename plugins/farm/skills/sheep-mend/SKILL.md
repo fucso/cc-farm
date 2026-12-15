@@ -29,13 +29,14 @@ argument-hint: "[PR番号またはURL]"
    - 対象が無い場合は、何も変更せずに終了する。
 3. 着手
    - 次のスクリプトで、PR のブランチをチェックアウトし、Issue を in-progress にし、取り込む依存先の PR を決める。
-   - 作業ブランチが PR のブランチと一致しない場合、スクリプトは止まって失敗する。その場合は、そこで終了する。
-
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <pr>
 
      return { issue: Issue 番号, base: PRのマージ先, dependencies: [{ issue, pr, branch, base }]（open な依存先の PR） }
      ```
+
+   - 終了コードが 10 の場合は、止まっているので、そこで終了する。
+   - 終了コードが 0 の場合は、手順 4 に進む。
 
 4. 実装
    - 次のスクリプトで、Issue と依存先の内容を JSON にまとめる。
