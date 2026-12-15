@@ -1,1 +1,0 @@
-../../../../../shared/read-issue.sh
