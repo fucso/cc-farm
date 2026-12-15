@@ -11,7 +11,6 @@ issues=$(gh api "repos/$repo/issues?state=open" --paginate --jq '.[] | select(ha
 
 
 # dispatch <issue>
-# dispatch に成功したら、調査中に付け替える。再実行しても同じ Issue を重ねて dispatch しないための印になる。
 dispatch() {
   local n=$1 url err error
   local prompt="AGENTS.md を読み、そのルールに従うこと。次のコマンドでプラグインをインストールすること。
@@ -22,7 +21,6 @@ claude plugin install farm@cc-farm
 スキルを起動できなかった場合は、plugins/farm/skills/sheep-sniff/SKILL.md を辿り、その手順を最後まで実行すること。"
   err=$(mktemp)
   if url=$("$script_dir/dispatch.sh" "$prompt" 2>"$err"); then
-    "$script_dir/swap-label.sh" "$n" status investigating
     dispatched+=("$(jq -nc --argjson issue "$n" --arg url "$url" '{issue: $issue, url: $url}')")
   else
     error=$(cat "$err")
