@@ -88,6 +88,7 @@
 
 - changes requested のレビューコメントに対応し、各スレッドに種別マーカー付きで返信し、レビュー待ち（farm:status:in-review）に戻す。
 - 質問の返信がある場合は、人間の判断待ち（farm:status:needs-human）にする。
+- 対象 Issue のスコープを明らかに逸脱しているコメントは、新規 Issue として起票し、スレッドに Issue の URL と逸脱ポイントを返信する。
 
 ### sniff 🐑
 

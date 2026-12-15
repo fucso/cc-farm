@@ -1,0 +1,7 @@
+[
+  {"name": "fixed", "description": "修正して対応した"},
+  {"name": "not-fixed", "description": "修正しなかった。理由を添える"},
+  {"name": "question", "description": "対応方針についてユーザーへの質問"},
+  {"name": "out-of-scope", "description": "スコープ外として新規 Issue を起票した"},
+  {"name": "needs-human", "description": "人間の判断が要る問題を検出して止まった"}
+]
