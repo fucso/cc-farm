@@ -97,7 +97,8 @@ stateDiagram-v2
     <!-- farm:<スキル>:<種別> -->
     ```
 
-  - 種別は、書いたスキルが定める（例: graze の needs-human、mend の fixed / not-fixed / question / out-of-scope / needs-human、trail の needs-human、sheep-sniff と sheep-survey の proposal）。
+  - 種別は、書いたスキルが定める。
+    - スキルごとの種別の一覧は、そのスキルの comment-prefix.json に定義している。
 
 ## 経緯の置き場所
 
