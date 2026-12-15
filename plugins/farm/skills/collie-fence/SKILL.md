@@ -5,8 +5,8 @@ description: farm の運用に必要なラベルを、現在のリポジトリ�
 
 # fence
 
-- farm の運用に必要なラベルを、現在のリポジトリに作成し、説明を定義に合わせるスキル。
-- ラベルの登録後に、farm のラベルが無い既存の Issue を取り込む。
+- farm の運用に必要なラベルを、現在のリポジトリに登録するスキル。
+- ラベルの登録後に、既存の Issue を取り込む。
 
 ## 前提
 
@@ -15,17 +15,21 @@ description: farm の運用に必要なラベルを、現在のリポジトリ�
 ## 手順
 
 1. ラベルの登録
-   - 次のスクリプトを実行する。作成したラベル（create）と、名前と説明を更新したラベル（update）が JSON で出力される。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/sync.sh
+
+     return { create: [作成したラベル], update: [更新したラベル] }
      ```
 
 2. 既存の Issue の取り込み
-   - 次のスクリプトで、farm のラベルが無い open な Issue の番号を取得する。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/unmanaged.sh
+
+     return [取り込み対象の Issue 番号]
      ```
 
    - 各番号について、その番号を引数に /farm:collie-fold を1件ずつ呼び出す。

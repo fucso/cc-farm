@@ -28,8 +28,7 @@ argument-hint: "[issue番号またはURL]"
    - その Issue を参照する open なプルリクエストが既にないか確認する。
    - 既にある場合は、重複して着手せず、その旨を報告して止まる。
 3. ブランチ作成と着手
-   - 次のスクリプトで、ブランチを作成してチェックアウトし、Issue を in-progress にし、PR のマージ先と依存先の PR を決める。
-   - ブランチを Issue に紐付けられない環境では、紐付けは PR の Closes に任せる。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <issue> <branch>
@@ -38,7 +37,7 @@ argument-hint: "[issue番号またはURL]"
      ```
 
 4. 実装
-   - 次のスクリプトで、Issue と依存先の内容を JSON にまとめる。これをタスクとして渡す。
+   - 次のスクリプトを実行する。出力をタスクとして渡す。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/context.sh <issue>
@@ -53,7 +52,7 @@ argument-hint: "[issue番号またはURL]"
      ```
 
    - 結果が success の場合は、手順 5 に進む。
-   - 結果が stopped の場合は、次のコマンドで止まって終了する。reason と detail を理由に書く。
+   - 結果が stopped の場合は、次のスクリプトを実行して終了する。reason と detail を理由に書く。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/stop.sh graze <issue> <理由>

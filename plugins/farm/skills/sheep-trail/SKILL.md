@@ -12,7 +12,6 @@ argument-hint: "[PR番号またはURL]"
 ## 引数
 
 - pr（必須）: 現在のリポジトリの PR 番号または URL。$ARGUMENTS で受け取る。
-- 対象の Issue は PR から特定する。
 - pr が無い、または不正な場合は、聞かずに終了する。
 
 ## 手順
@@ -20,7 +19,7 @@ argument-hint: "[PR番号またはURL]"
 1. 規約の把握
    - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. 着手
-   - 次のスクリプトで、PR のブランチをチェックアウトし、Issue を in-progress にし、PR のマージ先を決める。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <pr>
@@ -28,10 +27,11 @@ argument-hint: "[PR番号またはURL]"
      return { issue: Issue 番号, base: PR のマージ先 }
      ```
 
-   - 作業ブランチが PR のブランチと一致しない場合、スクリプトは止まって失敗する。その場合は、そこで終了する。
+   - 終了コードが 10 の場合は、止まっているので、そこで終了する。
+   - 終了コードが 0 の場合は、手順 3 に進む。
 
 3. 実装
-   - 次のスクリプトで、Issue の内容を JSON にまとめる。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/context.sh <issue>
@@ -50,7 +50,7 @@ argument-hint: "[PR番号またはURL]"
      ```
 
    - 結果が success の場合は、手順 4 に進む。
-   - 結果が stopped の場合、または追従の範囲を超える変更が必要な場合は、次のコマンドで止まって終了する。理由を書く。
+   - 結果が stopped の場合、または追従の範囲を超える変更が必要な場合は、次のスクリプトを実行して終了する。理由を書く。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/stop.sh trail <issue> <理由>

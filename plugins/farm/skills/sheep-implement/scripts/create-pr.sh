@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# 現在のブランチからドラフトの PR を base あてに作成し、番号を出力する。
+# 現在のブランチからドラフトの PR を base あてに作成し、番号を JSON で出力する。
+# 出力: {"pr":N}
 # 使い方: create-pr.sh <base> <title> <body-file>
 set -euo pipefail
 base=$1
@@ -11,4 +12,4 @@ gh api repos/{owner}/{repo}/pulls \
   -f head="$(git branch --show-current)" \
   -f base="$base" \
   -F draft=true \
-  --jq .number
+  --jq '{pr: .number}'

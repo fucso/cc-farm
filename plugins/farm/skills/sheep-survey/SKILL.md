@@ -22,7 +22,7 @@ argument-hint: "[構想issue番号またはURL]"
    - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
    - 提案コメントのタスク分割案は、/farm:issue-design を呼び出して、Issue の規模の規約に従う。
 2. 着手
-   - 次のスクリプトで、構想 Issue の本文と全コメント、既存のタスク Issue（open / closed）、マージ済み PR を取得し、Issue を調査中にする。
+   - 次のスクリプトを実行する。
    - 終了コードが 10 の場合は、対象外の Issue なので、状態を変えずに終了する。
 
      ```
@@ -48,13 +48,13 @@ argument-hint: "[構想issue番号またはURL]"
    - templates/proposal.md に従って本文を作成し、ファイルに保存する。
    - 調査範囲を必ず明記する。
 7. 終わり方
-   - 次のスクリプトで、コメントの投稿と提案済みへの付け替えを行う。
+   - 次のスクリプトを実行する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/finish.sh <issue> <body-file>
+     ${CLAUDE_SKILL_DIR}/scripts/finish-proposal.sh sheep-survey <issue> <body-file>
      ```
 
-   - 調査を続けられず、人間の判断が要る場合は、提案の代わりに次のスクリプトで止まって終了する。理由を書く。
+   - 調査を続けられず、人間の判断が要る場合は、提案の代わりに次のスクリプトを実行して終了する。理由を書く。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/stop.sh sheep-survey <issue> <理由>

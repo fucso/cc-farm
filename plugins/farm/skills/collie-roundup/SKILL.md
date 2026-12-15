@@ -19,36 +19,19 @@ description: GitHub の状態を見て、graze、mend、trail の dispatch と�
 1. 規約の把握
    - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. スキャンと実行
-   - 次のスクリプトを実行する。結果は JSON で出力される。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/run.sh
+
+     return { dispatched: [{ issue, url }], failed: [{ issue, error }], relabeled: [Issue番号], stalledInProgress: [{ issue, since }], needsHuman: [Issue番号] }
      ```
 
 3. 報告
-   - 結果を shepherd に報告する。
+   - 結果を ユーザーに報告する。
      - dispatched: dispatch したもの（セッションの URL を含む）
      - failed: dispatch に失敗したもの（原因を含む）
      - relabeled: ラベルを付け替えたもの
      - stalledInProgress: 閾値（thresholds.json）を超えて止まっている in-progress
      - needsHuman: 人間の判断待ちのもの
    - 該当が無い項目は「なし」と書く。
-
-## フロー
-
-```mermaid
-flowchart TD
-    A[farm:status: ごとに Issue を取得] --> B{ステータス}
-    B -->|ready| C{closed でも in-review でもない blocker}
-    C -->|あり| D[blocked に付け替え]
-    C -->|なし| E[graze を dispatch]
-    B -->|blocked| F{blocker がすべて closed または in-review}
-    F -->|はい| G[graze を dispatch]
-    B -->|in-review| H{mend の対象スレッドが1件以上}
-    H -->|はい| I[mend を dispatch]
-    H -->|いいえ| L{ブランチが base より behind}
-    L -->|はい| M[trail を dispatch]
-    B -->|in-progress| J{閾値を超えて変化なし}
-    J -->|はい| K[報告対象]
-    B -->|needs-human| K
-```

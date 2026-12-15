@@ -24,7 +24,7 @@ argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブラン�
 ## 手順
 
 1. 取り込み
-   - 次のスクリプトで、--base と --upstream のブランチを、この順に取り込む。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/merge-upstream.sh <base> [<upstream>...]
@@ -50,10 +50,12 @@ argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブラン�
 5. PR 作成
    - --pr が無い場合だけ、ドラフトのプルリクエストを --base のブランチあてに作成する。
    - 本文には、変更の概要と検証の証跡（実行したことと観測した結果）を書き、ファイルに保存する。
-   - 次のスクリプトで作成する。PR 番号が出力される。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/create-pr.sh <base> <title> <body-file>
+
+     return { pr: 作成した PR の番号 }
      ```
 6. CI 監視
    - PR のチェックを監視し、自分の変更が原因の失敗は直して push する。

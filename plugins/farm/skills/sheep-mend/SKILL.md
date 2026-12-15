@@ -12,7 +12,6 @@ argument-hint: "[PR番号またはURL]"
 ## 引数
 
 - pr（必須）: 現在のリポジトリの PR 番号または URL。$ARGUMENTS で受け取る。
-- 対象の Issue は PR から特定する。
 - pr が無い、または不正な場合は、聞かずに終了する。
 
 ## 手順
@@ -20,17 +19,17 @@ argument-hint: "[PR番号またはURL]"
 1. 規約の把握
    - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. 対象スレッドの取得
-   - 次のスクリプトで、対応対象のスレッドを JSON で取得する。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/threads.sh <pr>
+
+     return [{ commentId, path, line, comments: [{ author, body }] }]（対応対象のスレッド）
      ```
 
    - 対象が無い場合は、何も変更せずに終了する。
 3. 着手
-   - 次のスクリプトで、PR のブランチをチェックアウトし、Issue を in-progress にし、取り込む依存先の PR を決める。
-   - 作業ブランチが PR のブランチと一致しない場合、スクリプトは止まって失敗する。その場合は、そこで終了する。
-   - マージ先が closed になった依存先のブランチであれば、マージ先を既定ブランチに付け替える。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <pr>
@@ -38,21 +37,25 @@ argument-hint: "[PR番号またはURL]"
      return { issue: Issue 番号, base: PRのマージ先, dependencies: [{ issue, pr, branch, base }]（open な依存先の PR） }
      ```
 
+   - 終了コードが 10 の場合は、止まっているので、そこで終了する。
+   - 終了コードが 0 の場合は、手順 4 に進む。
 4. スコープ外スレッドの仕分け
    - 対象スレッドを、対象 Issue のスコープと照らして仕分ける。
    - スコープを明らかに逸脱しているスレッドは、手順 5 で新規 Issue にする。手順 6 の実装には含めない。
    - 逸脱の判断が曖昧なスレッドは、仕分けずに通常のスレッドとして扱い、手順 7 で question の返信にする。
 5. スコープ外スレッドの起票
    - /farm:issue-design を呼び出し、Issue 形式と詳細度評価に従う。
-   - スコープ外のスレッドごとに、本文をファイルに書き、次のスクリプトで起票する。
+   - スコープ外のスレッドごとに、本文をファイルに書き、次のスクリプトを実行する。
      - 本文の背景・文脈に、対象 PR の範囲外であること、元のスレッドの URL、逸脱ポイントを記録する。
      - コメントからわかる範囲だけを書く。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/create.sh <title> <body-file> <type>
+
+     return { issue: 起票した Issue の番号 }
      ```
 
-   - 詳細度を評価し、次のスクリプトで詳細度ラベルを付ける。詳細が足りない場合は idea または draft にする。
+   - 詳細度を評価し、次のスクリプトを実行する。詳細が足りない場合は idea または draft にする。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/set-detail.sh <issue> <idea|draft|ready>
@@ -60,7 +63,7 @@ argument-hint: "[PR番号またはURL]"
 
    - 対象スレッドがすべてスコープ外の場合は、手順 6 を飛ばして手順 7 に進む。
 6. 実装
-   - 次のスクリプトで、Issue と依存先の内容を JSON にまとめる。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/context.sh <issue>
@@ -76,14 +79,14 @@ argument-hint: "[PR番号またはURL]"
      ```
 
    - 結果が success の場合は、手順 7 に進む。
-   - 結果が stopped の場合は、次のコマンドで止まって終了する。reason と detail を理由に書く。
+   - 結果が stopped の場合は、次のスクリプトを実行して終了する。reason と detail を理由に書く。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/stop.sh mend <issue> <理由>
      ```
 
 7. 返信
-   - 各スレッドに、次のスクリプトで返信する。
+   - 各スレッドに、次のスクリプトを実行して返信する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/reply.sh <pr> <commentId> <fixed|not-fixed|question|out-of-scope> <本文>
