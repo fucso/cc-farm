@@ -1,0 +1,20 @@
+[
+  {
+    "name": "policy",
+    "label": "方針提案",
+    "criteria": "目的と背景が確定し、未確定事項が事実確認で埋まり、判断の分岐が残らない。",
+    "template": "templates/policy.md"
+  },
+  {
+    "name": "report",
+    "label": "調査報告",
+    "criteria": "事実は集められるが、選択肢や作業の広がりが残る。",
+    "template": "templates/report.md"
+  },
+  {
+    "name": "questions",
+    "label": "質問リスト",
+    "criteria": "未確定事項が判断系で、事実では埋まらない。",
+    "template": "templates/report.md"
+  }
+]

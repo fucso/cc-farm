@@ -18,5 +18,17 @@
   {
     "name": "farm:status:needs-human",
     "description": "人間の判断が要る状態。"
+  },
+  {
+    "name": "farm:status:needs-investigation",
+    "description": "調査の dispatch 待ちの状態。"
+  },
+  {
+    "name": "farm:status:investigating",
+    "description": "エージェントが調査している状態。"
+  },
+  {
+    "name": "farm:status:proposed",
+    "description": "調査と提案が済み、人間の判断待ちの状態。"
   }
 ]

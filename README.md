@@ -78,6 +78,16 @@
 - changes requested のレビューコメントに対応し、各スレッドに種別マーカー付きで返信し、レビュー待ち（farm:status:in-review）に戻す。
 - 質問の返信がある場合は、人間の判断待ち（farm:status:needs-human）にする。
 
+### sniff 🐑
+
+```
+/farm:sheep-sniff <issue番号>
+```
+
+- 実装に着手できないレベルの Issue（idea / draft）を調べ、結果を提案コメントとして残し、提案済み（farm:status:proposed）にする。
+- 到達できる一番上のゴールを狙う。ゴールは、方針提案、調査報告、質問リストの3つ。
+- Issue 本文の書き換えと実装はしない。
+
 ### trail 🐑
 
 ```
