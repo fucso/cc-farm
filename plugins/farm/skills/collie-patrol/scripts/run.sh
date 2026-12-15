@@ -49,7 +49,8 @@ for n in $(jq -r '.[] | select(.labels | index("farm:status:investigating")) | .
   fi
 done
 
-proposed=$(jq -c '[.[] | select(.labels | index("farm:status:proposed")) | .number]' <<<"$issues")
+accepted_result=$("$script_dir/accept-proposals.sh")
+proposed=$(jq -c --argjson accepted "$(jq -c .accepted <<<"$accepted_result")" '[.[] | select(.labels | index("farm:status:proposed")) | .number] - $accepted' <<<"$issues")
 
 counts=$(jq -c '
   def pick($prefix): [.labels[] | select(startswith($prefix)) | ltrimstr($prefix)][0] // "none";
@@ -64,4 +65,5 @@ jq -n \
   --argjson failed "$(join "${failed[@]}")" \
   --argjson stuck "$(join "${stuck[@]}")" \
   --argjson proposed "$proposed" \
-  '{counts: $counts, dispatched: $dispatched, failed: $failed, stuckInvestigating: $stuck, awaitingMuster: $proposed}'
+  --argjson acceptance "$accepted_result" \
+  '{counts: $counts, dispatched: $dispatched, failed: $failed, stuckInvestigating: $stuck, accepted: $acceptance.accepted, acceptFailed: $acceptance.failed, awaitingMuster: $proposed}'

@@ -5,7 +5,7 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
 
 # patrol
 
-- 全 open Issue の状態を1回確認し、調査待ちの Issue に調査（sniff または survey）を dispatch して終了するスキル。
+- 全 open Issue の状態を1回確認し、調査待ちの Issue に調査（sniff または survey）を dispatch し、承認された方針提案を反映して終了するスキル。
 
 ## 前提
 
@@ -24,7 +24,7 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
      ```
      ${CLAUDE_SKILL_DIR}/scripts/run.sh
 
-     return { counts: [{ detail, status, count }], dispatched: [{ issue, url }], failed: [{ issue, error }], stuckInvestigating: [{ issue, since }], awaitingMuster: [Issue番号] }
+     return { counts: [{ detail, status, count }], dispatched: [{ issue, url }], failed: [{ issue, error }], stuckInvestigating: [{ issue, since }], accepted: [Issue番号], acceptFailed: [{ issue, error }], awaitingMuster: [Issue番号] }
      ```
 
 3. 報告
@@ -33,5 +33,7 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
      - dispatched: 調査を dispatch したもの（セッションの URL を含む）
      - failed: dispatch に失敗したもの（原因を含む）
      - stuckInvestigating: 閾値（thresholds.json）を超えて調査中のまま止まっているもの
+     - accepted: shepherd の承認により、方針提案を本文に反映して ready にしたもの
+     - acceptFailed: 承認の反映に失敗したもの（原因を含む）
      - awaitingMuster: 提案済みで、muster 待ちのもの
    - 該当が無い項目は「なし」と書く。

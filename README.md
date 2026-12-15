@@ -78,6 +78,7 @@
 - 全 open Issue を詳細度とステータスで集計し、件数を shepherd 🧑‍🌾 に報告する。
 - 調査待ち（farm:status:needs-investigation）の Issue すべてに、調査を dispatch する。
   - 構想 Issue（farm:kind:concept）は survey に、それ以外は sniff に dispatch する。
+- 提案済み（farm:status:proposed）の方針提案に shepherd 🧑‍🌾 の承認（提案コメントへの +1 リアクション、または定型文を含む返信コメント）があれば、本文に反映して ready にする。
 - 閾値を超えて調査中のまま止まっている Issue と、提案済み（farm:status:proposed）の muster 待ちの Issue を報告する。
 
 ### mend 🐑
