@@ -52,7 +52,7 @@ argument-hint: "[テーマまたはissue番号]"
 
 5. 詳細度チェック
    - issue-design の詳細度評価（評価指標は criteria.json）に従って、Issue の詳細度を判定する。
-   - 次のスクリプトで、farm:detail: ラベルを付け替える。ready の場合は farm:status:ready も付く。
+   - 次のスクリプトで、farm:detail: ラベルを付け替える。ステータスが無い場合は、ready なら farm:status:ready が、それ以外なら farm:status:needs-investigation が付く。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/set-detail.sh <issue> <idea|draft|ready>
