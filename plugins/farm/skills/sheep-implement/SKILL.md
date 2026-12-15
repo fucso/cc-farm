@@ -54,6 +54,8 @@ argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブラン�
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/create-pr.sh <base> <title> <body-file>
+
+     return { pr: 作成した PR の番号 }
      ```
 6. CI 監視
    - PR のチェックを監視し、自分の変更が原因の失敗は直して push する。

@@ -51,6 +51,8 @@ argument-hint: "[PR番号またはURL]"
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/create.sh <title> <body-file> <type>
+
+     return { issue: 起票した Issue の番号 }
      ```
 
    - 詳細度を評価し、次のスクリプトを実行する。詳細が足りない場合は idea または draft にする。

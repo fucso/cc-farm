@@ -29,7 +29,7 @@ description: farm の運用に必要なラベルを、現在のリポジトリ�
      ```
      ${CLAUDE_SKILL_DIR}/scripts/unmanaged.sh
 
-     return 取り込み対象の Issue 番号（1行に1件）
+     return [取り込み対象の Issue 番号]
      ```
 
    - 各番号について、その番号を引数に /farm:collie-fold を1件ずつ呼び出す。

@@ -51,10 +51,12 @@ argument-hint: "<issue番号>"
      ${CLAUDE_SKILL_DIR}/scripts/label.sh <issue> <idea|draft|ready> <ready|in-review|none>
      ```
 
-   - 作り直す場合は、新しい本文をファイルに書き、次を実行する。新しい Issue の番号が出力される。
+   - 作り直す場合は、新しい本文をファイルに書き、次を実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/rebuild.sh <issue> <title> <body-file> <idea|draft|ready> <ready|in-review|none>
+
+     return { issue: 新しい Issue の番号 }
      ```
 
 5. 報告
