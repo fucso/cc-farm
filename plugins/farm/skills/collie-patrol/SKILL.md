@@ -19,7 +19,7 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
 1. 規約の把握
    - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. 確認と実行
-   - 次のスクリプトを実行する。結果は JSON で出力される。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/run.sh
@@ -35,17 +35,3 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
      - stuckInvestigating: 閾値（thresholds.json）を超えて調査中のまま止まっているもの
      - awaitingMuster: 提案済みで、muster 待ちのもの
    - 該当が無い項目は「なし」と書く。
-
-## フロー
-
-```mermaid
-flowchart TD
-    A[全 open Issue を取得] --> B[詳細度とステータスで集計]
-    A --> C{ステータス}
-    C -->|needs-investigation| G{farm:kind:concept}
-    G -->|あり| H[survey を dispatch]
-    G -->|なし| D[sniff を dispatch]
-    C -->|investigating| E{閾値を超えて変化なし}
-    E -->|はい| F[報告対象]
-    C -->|proposed| F
-```

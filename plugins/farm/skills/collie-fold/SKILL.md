@@ -23,7 +23,7 @@ argument-hint: "<issue番号>"
 1. 規約の把握
    - /farm:issue-design と /farm:common-sense を呼び出す。
 2. 分析
-   - 次のスクリプトで、対象の Issue の材料を取得する。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/propose.sh <issue>

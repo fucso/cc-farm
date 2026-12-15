@@ -19,7 +19,7 @@ argument-hint: "[issue番号またはURL]"
 1. 規約の把握
    - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. 着手
-   - 次のスクリプトで、Issue の確認と、ステータスの investigating への付け替えを行い、調査の入力を取得する。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <issue>
@@ -62,7 +62,7 @@ argument-hint: "[issue番号またはURL]"
    - 選んだゴールの template を goals.json から引き、本文をファイルに保存する。
    - ゴール種別と調査範囲を必ず明記する。
 7. 終わり方
-   - 次のスクリプトで、コメントの投稿と提案済みへの付け替えを行う。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/finish-proposal.sh sheep-sniff <issue> <body-file>

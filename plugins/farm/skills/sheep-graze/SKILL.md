@@ -37,7 +37,7 @@ argument-hint: "[issue番号またはURL]"
      ```
 
 4. 実装
-   - 次のスクリプトで、Issue と依存先の内容を JSON にまとめる。これをタスクとして渡す。
+   - 次のスクリプトを実行する。出力をタスクとして渡す。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/context.sh <issue>

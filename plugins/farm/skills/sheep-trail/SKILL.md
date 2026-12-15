@@ -12,7 +12,6 @@ argument-hint: "[PR番号またはURL]"
 ## 引数
 
 - pr（必須）: 現在のリポジトリの PR 番号または URL。$ARGUMENTS で受け取る。
-- 対象の Issue は PR から特定する。
 - pr が無い、または不正な場合は、聞かずに終了する。
 
 ## 手順
@@ -20,7 +19,7 @@ argument-hint: "[PR番号またはURL]"
 1. 規約の把握
    - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. 着手
-   - 次のスクリプトで、PR のブランチをチェックアウトし、Issue を in-progress にし、PR のマージ先を決める。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <pr>
@@ -32,7 +31,7 @@ argument-hint: "[PR番号またはURL]"
    - 終了コードが 0 の場合は、手順 3 に進む。
 
 3. 実装
-   - 次のスクリプトで、Issue の内容を JSON にまとめる。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/context.sh <issue>

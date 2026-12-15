@@ -38,13 +38,13 @@ argument-hint: "[テーマまたはissue番号]"
    - ディスカッション中に生じた疑問や障害は、pstack のスキルをエージェント自身が選んで呼び出して解決する。ユーザーにスキル名を言わせない。
    - ゴールの詳細度は固定しない。アイディアレベルで終わってよい。
 4. Issue への反映
-   - 新規の場合は、テンプレートに沿った本文をファイルに書き、次のスクリプトで起票する。
+   - 新規の場合は、テンプレートに沿った本文をファイルに書き、次のスクリプトを実行する。Issue 番号が出力される。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/create.sh <title> <body-file> <type>
      ```
 
-   - 既存の Issue の場合は、本文を書いたファイルと変更履歴を書いたファイルを用意し、次のスクリプトで本文の更新と変更履歴のコメント投稿をまとめて行う。
+   - 既存の Issue の場合は、本文を書いたファイルと変更履歴を書いたファイルを用意し、次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/update.sh <issue> <body-file> <history-file>
@@ -52,7 +52,7 @@ argument-hint: "[テーマまたはissue番号]"
 
 5. 詳細度チェック
    - issue-design の詳細度評価（評価指標は criteria.json）に従って、Issue の詳細度を判定する。
-   - 次のスクリプトで、farm:detail: ラベルを付け替える。ステータスが無い場合は、ready なら farm:status:ready が、それ以外なら farm:status:needs-investigation が付く。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/set-detail.sh <issue> <idea|draft|ready>

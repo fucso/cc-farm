@@ -12,7 +12,6 @@ argument-hint: "[PR番号またはURL]"
 ## 引数
 
 - pr（必須）: 現在のリポジトリの PR 番号または URL。$ARGUMENTS で受け取る。
-- 対象の Issue は PR から特定する。
 - pr が無い、または不正な場合は、聞かずに終了する。
 
 ## 手順
@@ -20,15 +19,17 @@ argument-hint: "[PR番号またはURL]"
 1. 規約の把握
    - /farm:common-sense を呼び出し、farm の規約と状態の流れを把握する。
 2. 対象スレッドの取得
-   - 次のスクリプトで、対応対象のスレッドを JSON で取得する。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/threads.sh <pr>
+
+     return [{ commentId, path, line, comments: [{ author, body }] }]（対応対象のスレッド）
      ```
 
    - 対象が無い場合は、何も変更せずに終了する。
 3. 着手
-   - 次のスクリプトで、PR のブランチをチェックアウトし、Issue を in-progress にし、取り込む依存先の PR を決める。
+   - 次のスクリプトを実行する。
      ```
      ${CLAUDE_SKILL_DIR}/scripts/start.sh <pr>
 
@@ -39,7 +40,7 @@ argument-hint: "[PR番号またはURL]"
    - 終了コードが 0 の場合は、手順 4 に進む。
 
 4. 実装
-   - 次のスクリプトで、Issue と依存先の内容を JSON にまとめる。
+   - 次のスクリプトを実行する。
 
      ```
      ${CLAUDE_SKILL_DIR}/scripts/context.sh <issue>
