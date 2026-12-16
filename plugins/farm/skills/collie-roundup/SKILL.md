@@ -13,6 +13,7 @@ description: GitHub の状態を見て、graze、mend、trail の dispatch と�
 - gh と jq が利用可能で、認証済みであること。
 - claude の `--cloud` オプションと、疑似端末を割り当てる script コマンドが使えること。
 - farm:status: のラベルがリポジトリに存在すること。
+- dispatch 先の on the web の環境に、farm プラグイン（farm@cc-farm）がインストールされていること。
 
 ## 手順
 
