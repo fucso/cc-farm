@@ -13,12 +13,7 @@ issues=$(gh api "repos/$repo/issues?state=open" --paginate --jq '.[] | select(ha
 # dispatch <issue> <skill>
 dispatch() {
   local n=$1 skill=$2 url err error
-  local prompt="AGENTS.md を読み、そのルールに従うこと。次のコマンドでプラグインをインストールすること。
-claude plugin marketplace add michael-denyer/pstack-claude
-claude plugin marketplace add $repo
-claude plugin install farm@cc-farm
-その後、/farm:$skill $n を実行すること。
-スキルを起動できなかった場合は、plugins/farm/skills/$skill/SKILL.md を辿り、その手順を最後まで実行すること。"
+  local prompt="/farm:$skill $n"
   err=$(mktemp)
   if url=$("$script_dir/dispatch.sh" "$prompt" 2>"$err"); then
     dispatched+=("$(jq -nc --argjson issue "$n" --arg url "$url" '{issue: $issue, url: $url}')")
