@@ -27,12 +27,7 @@ behind_by() {
 # mend と trail は、セッションの開始点を対象 PR のブランチに合わせるため、dispatch の間だけ対象 PR のブランチをチェックアウトする。
 dispatch() {
   local skill=$1 target=$2 entry=$3 url error err
-  local prompt="AGENTS.md を読み、そのルールに従うこと。次のコマンドでプラグインをインストールすること。
-claude plugin marketplace add michael-denyer/pstack-claude
-claude plugin marketplace add $repo
-claude plugin install farm@cc-farm
-その後、/farm:sheep-$skill $target を実行すること。
-スキルを起動できなかった場合は、plugins/farm/skills/sheep-$skill/SKILL.md を辿り、その手順を最後まで実行すること。"
+  local prompt="/farm:sheep-$skill $target"
   err=$(mktemp)
   origin=$(git branch --show-current)
   if [ "$skill" != graze ] && ! gh pr checkout "$target" >"$err" 2>&1; then
