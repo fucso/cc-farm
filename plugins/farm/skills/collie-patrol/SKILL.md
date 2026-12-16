@@ -1,11 +1,11 @@
 ---
 name: collie-patrol
-description: 全 open Issue の状態を詳細度とステータスで集計し、調査待ちの Issue に調査を dispatch する。単発実行で、必要な処理を済ませて終了する。Issue 全体の状態確認や調査の dispatch を頼まれたときに使う（例: "/farm:collie-patrol"、"patrol して"）。
+description: 全 open Issue の状態を詳細度とステータスで集計し、調査待ちの Issue に調査を dispatch する。提案済みの Issue には、再調査または本文への反映を dispatch する。単発実行で、必要な処理を済ませて終了する。Issue 全体の状態確認や調査の dispatch を頼まれたときに使う（例: "/farm:collie-patrol"、"patrol して"）。
 ---
 
 # patrol
 
-- 全 open Issue の状態を1回確認し、調査待ちの Issue に調査（sniff または survey）を dispatch し、承認された方針提案を反映して終了するスキル。
+- 全 open Issue の状態を1回確認し、調査待ちの Issue に調査（sniff または survey）を、提案済みの Issue に再調査（sniff または survey）または本文への反映（accept）を dispatch して終了するスキル。
 
 ## 前提
 
@@ -24,16 +24,14 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
      ```
      ${CLAUDE_SKILL_DIR}/scripts/run.sh
 
-     return { counts: [{ detail, status, count }], dispatched: [{ issue, url }], failed: [{ issue, error }], stuckInvestigating: [{ issue, since }], accepted: [Issue番号], acceptFailed: [{ issue, error }], awaitingMuster: [Issue番号] }
+     return { counts: [{ detail, status, count }], dispatched: [{ issue, url }], failed: [{ issue, error }], stuckInvestigating: [{ issue, since }], awaitingMuster: [Issue番号] }
      ```
 
 3. 報告
    - 結果をユーザーに報告する。
      - counts: 詳細度とステータスごとの件数（dispatch 前の集計）
-     - dispatched: 調査を dispatch したもの（セッションの URL を含む）
+     - dispatched: dispatch したもの（セッションの URL を含む）
      - failed: dispatch に失敗したもの（原因を含む）
      - stuckInvestigating: 閾値（thresholds.json）を超えて調査中のまま止まっているもの
-     - accepted: shepherd の承認により、方針提案を本文に反映して ready にしたもの
-     - acceptFailed: 承認の反映に失敗したもの（原因を含む）
-     - awaitingMuster: 提案済みで、muster 待ちのもの
+       - awaitingMuster: 提案済みで、dispatch の対象にならなかった（muster 待ちの）もの
    - 該当が無い項目は「なし」と書く。

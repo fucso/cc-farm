@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 全 open Issue を詳細度とステータスで集計し、調査待ちの Issue に調査を dispatch して、結果を JSON で出力する。
+# 全 open Issue を詳細度とステータスで集計し、調査待ちの Issue に調査を、提案済みの Issue に再調査または本文への反映を dispatch して、結果を JSON で出力する。
 # 使い方: run.sh
 set -euo pipefail
 script_dir=$(cd "$(dirname "$0")" && pwd)
@@ -9,18 +9,11 @@ now=$(date +%s)
 
 issues=$(gh api "repos/$repo/issues?state=open" --paginate --jq '.[] | select(has("pull_request") | not) | {number, labels: [.labels[].name]}' | jq -s .)
 
-
 # dispatch <issue> <skill>
 dispatch() {
   local n=$1 skill=$2 url err error
-  local prompt="AGENTS.md を読み、そのルールに従うこと。次のコマンドでプラグインをインストールすること。
-claude plugin marketplace add michael-denyer/pstack-claude
-claude plugin marketplace add $repo
-claude plugin install farm@cc-farm
-その後、/farm:$skill $n を実行すること。
-スキルを起動できなかった場合は、plugins/farm/skills/$skill/SKILL.md を辿り、その手順を最後まで実行すること。"
   err=$(mktemp)
-  if url=$("$script_dir/dispatch.sh" "$prompt" 2>"$err"); then
+  if url=$("$script_dir/dispatch-skill.sh" "$skill" "$n" 2>"$err"); then
     dispatched+=("$(jq -nc --argjson issue "$n" --arg url "$url" '{issue: $issue, url: $url}')")
   else
     error=$(cat "$err")
@@ -49,8 +42,16 @@ for n in $(jq -r '.[] | select(.labels | index("farm:status:investigating")) | .
   fi
 done
 
-accepted_result=$("$script_dir/accept-proposals.sh")
-proposed=$(jq -c --argjson accepted "$(jq -c .accepted <<<"$accepted_result")" '[.[] | select(.labels | index("farm:status:proposed")) | .number] - $accepted' <<<"$issues")
+classified=$("$script_dir/classify-proposed.sh")
+for skill in sniff survey; do
+  for n in $(jq -r ".$skill[]" <<<"$classified"); do
+    dispatch "$n" "sheep-$skill"
+  done
+done
+for n in $(jq -r '.accept[]' <<<"$classified"); do
+  dispatch "$n" sheep-accept
+done
+proposed=$(jq -c --argjson c "$classified" '[.[] | select(.labels | index("farm:status:proposed")) | .number] - ($c.sniff + $c.survey + $c.accept)' <<<"$issues")
 
 counts=$(jq -c '
   def pick($prefix): [.labels[] | select(startswith($prefix)) | ltrimstr($prefix)][0] // "none";
@@ -65,5 +66,4 @@ jq -n \
   --argjson failed "$(join "${failed[@]}")" \
   --argjson stuck "$(join "${stuck[@]}")" \
   --argjson proposed "$proposed" \
-  --argjson acceptance "$accepted_result" \
-  '{counts: $counts, dispatched: $dispatched, failed: $failed, stuckInvestigating: $stuck, accepted: $acceptance.accepted, acceptFailed: $acceptance.failed, awaitingMuster: $proposed}'
+  '{counts: $counts, dispatched: $dispatched, failed: $failed, stuckInvestigating: $stuck, awaitingMuster: $proposed}'
