@@ -68,6 +68,11 @@
     "prefix": "farm:kind:",
     "labels": [
       {
+        "name": "task",
+        "description": "実装するタスクの Issue。",
+        "color": "ededed"
+      },
+      {
         "name": "concept",
         "description": "構想・マイルストーンの Issue。タスク分割の調査（survey）の対象で、閉じない。",
         "color": "ededed"
