@@ -1,34 +1,82 @@
 [
   {
-    "name": "farm:status:ready",
-    "description": "着手できる状態。"
+    "prefix": "farm:status:",
+    "labels": [
+      {
+        "name": "ready",
+        "description": "着手できる状態。",
+        "color": "C5DEF5"
+      },
+      {
+        "name": "blocked",
+        "description": "closed でも in-review でもない blocker があり、着手できない状態。",
+        "color": "F9D0C4"
+      },
+      {
+        "name": "in-progress",
+        "description": "エージェントが作業している状態。",
+        "color": "FBCA04"
+      },
+      {
+        "name": "in-review",
+        "description": "PR ができ、人間のレビュー待ちの状態。",
+        "color": "0E8A16"
+      },
+      {
+        "name": "needs-human",
+        "description": "人間の判断が要る状態。",
+        "color": "FBCA04"
+      },
+      {
+        "name": "needs-investigation",
+        "description": "調査の dispatch 待ちの状態。",
+        "color": "ededed"
+      },
+      {
+        "name": "investigating",
+        "description": "エージェントが調査している状態。",
+        "color": "ededed"
+      },
+      {
+        "name": "proposed",
+        "description": "調査と提案が済み、人間の判断待ちの状態。",
+        "color": "ededed"
+      }
+    ]
   },
   {
-    "name": "farm:status:blocked",
-    "description": "closed でも in-review でもない blocker があり、着手できない状態。"
+    "prefix": "farm:detail:",
+    "labels": [
+      {
+        "name": "idea",
+        "description": "目的はあるが、節が揃っていない状態。",
+        "color": "BFD4F2"
+      },
+      {
+        "name": "draft",
+        "description": "節は揃っているが、未確定事項が残る、または完了条件が観測可能でない状態。",
+        "color": "1D76DB"
+      },
+      {
+        "name": "ready",
+        "description": "ready の条件を満たす状態。",
+        "color": "C2E0C6"
+      }
+    ]
   },
   {
-    "name": "farm:status:in-progress",
-    "description": "エージェントが作業している状態。"
-  },
-  {
-    "name": "farm:status:in-review",
-    "description": "PR ができ、人間のレビュー待ちの状態。"
-  },
-  {
-    "name": "farm:status:needs-human",
-    "description": "人間の判断が要る状態。"
-  },
-  {
-    "name": "farm:status:needs-investigation",
-    "description": "調査の dispatch 待ちの状態。"
-  },
-  {
-    "name": "farm:status:investigating",
-    "description": "エージェントが調査している状態。"
-  },
-  {
-    "name": "farm:status:proposed",
-    "description": "調査と提案が済み、人間の判断待ちの状態。"
+    "prefix": "farm:kind:",
+    "labels": [
+      {
+        "name": "task",
+        "description": "実装するタスクの Issue。",
+        "color": "ededed"
+      },
+      {
+        "name": "concept",
+        "description": "構想・マイルストーンの Issue。タスク分割の調査（survey）の対象で、閉じない。",
+        "color": "ededed"
+      }
+    ]
   }
 ]
