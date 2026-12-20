@@ -43,6 +43,8 @@ stateDiagram-v2
     [*] --> needs_investigation: ユーザーが調査を依頼、または muster が ready 以外で起票
     needs_investigation --> investigating: sniff が着手
     investigating --> proposed: sniff が提案を投稿して終了
+    needs_human --> in_review: 人間が応答し、open な PR がある
+    needs_human --> ready: 人間が応答し、open な PR がない
     investigating --> needs_human: 人間の判断が要る問題を検出
 ```
 
@@ -52,6 +54,7 @@ stateDiagram-v2
 - needs-human への遷移では、理由をコメントに書く。
 - changes requested は、in-review の Issue で mend の対象スレッドが1件以上あることから、roundup が検出する。
 - behind は、in-review の Issue の PR のブランチが base より遅れていることから、roundup が検出する。ただし mend の対象スレッドがある場合は、mend を先に dispatch する。
+- 人間の応答は、roundup が構造上の条件から検出し、止まる前のステータス（open な PR があれば in-review、なければ ready）に戻す。調査系の needs-human は対象外。
 - in-progress の Issue は、ユーザーが触らない。
 - 調査系（needs-investigation / investigating / proposed）は、実装系と並行する。
   - needs-investigation は、sniff の dispatch 待ちであり、ユーザーが調査を依頼する印でもある。
