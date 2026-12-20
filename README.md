@@ -68,6 +68,9 @@
 
 - GitHub の状態を1回スキャンし、graze、mend、trail の dispatch、ready から blocked への付け替えを行う。
 - 閾値を超えて止まっている in-progress と、needs-human の一覧を shepherd 🧑‍🌾 に報告する。
+- dispatch するセッションはスキル実行だけを指示するため、on the web の環境に farm プラグインをインストールしておく必要がある。
+  - 対象リポジトリの on the web の環境で、farm@cc-farm（と依存先の pstack）がインストール済みの状態にする。
+  - スキルを起動できなかったセッションは、失敗として扱う。
 
 ### patrol 🐕
 
