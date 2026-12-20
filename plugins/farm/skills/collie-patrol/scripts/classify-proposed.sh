@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 提案済み（proposed）の open な Issue を、次の処理ごとに仕分けして JSON で出力する。
 #   - 最新コメントが farm のコメントではない: 調査し直す（構想 Issue は survey、それ以外は sniff）
-#   - 最新の提案コメントに shepherd の +1 リアクションがあり、最新の提案が方針提案の構想でない Issue: 採用（adopt）
+#   - 最新の提案コメントに shepherd の +1 リアクションがあり、最新の提案が方針提案で、残る未確定がない構想でない Issue: 採用（adopt）
 # 出力: {"sniff":[Issue番号],"survey":[Issue番号],"adopt":[Issue番号]}
 # 使い方: classify-proposed.sh
 set -euo pipefail
@@ -25,6 +25,7 @@ for row in $(gh api "repos/$repo/issues?state=open&labels=farm:status:proposed" 
   proposal=$(jq -c '[.[] | select(.body | test("^<!-- farm:sheep-sniff:proposal -->"))] | last // empty' <<<"$comments")
   [ -n "$proposal" ] || continue
   jq -e '.body | contains("ゴール種別: 方針提案")' <<<"$proposal" > /dev/null || continue
+  jq -e '.body | split("### 残る未確定とリスク")[1] // "" | gsub("[\\s-]"; "") | . == "なし"' <<<"$proposal" > /dev/null || continue
   id=$(jq -r .id <<<"$proposal")
   if gh api "repos/$repo/issues/comments/$id/reactions" --paginate \
     --jq "[.[] | select(.content == \"+1\" and .user.login == \"$shepherd\")] | length" | grep -qv '^0$'; then
