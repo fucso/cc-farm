@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 提案済み（proposed）の open な Issue を、次の処理ごとに仕分けして JSON で出力する。
 #   - 最新コメントが farm のコメントではない: 調査し直す（構想 Issue は survey、それ以外は sniff）
-#   - 最新の提案コメントに shepherd の +1 リアクションがあり、最新の提案が方針提案の構想でない Issue: 本文への反映（accept）
-# 出力: {"sniff":[Issue番号],"survey":[Issue番号],"accept":[Issue番号]}
+#   - 最新の提案コメントに shepherd の +1 リアクションがあり、最新の提案が方針提案の構想でない Issue: 採用（adopt）
+# 出力: {"sniff":[Issue番号],"survey":[Issue番号],"adopt":[Issue番号]}
 # 使い方: classify-proposed.sh
 set -euo pipefail
 repo=$(gh api repos/{owner}/{repo} --jq .full_name)
@@ -10,7 +10,7 @@ shepherd=$(gh api "repos/$repo" --jq .owner.login)
 
 sniff=()
 survey=()
-accept=()
+adopt=()
 
 for row in $(gh api "repos/$repo/issues?state=open&labels=farm:status:proposed" --paginate \
   --jq '.[] | select(has("pull_request") | not) | select([.labels[].name] | index("farm:detail:ready") | not) | "\(.number):\([.labels[].name] | index("farm:kind:concept") != null)"'); do
@@ -28,10 +28,10 @@ for row in $(gh api "repos/$repo/issues?state=open&labels=farm:status:proposed" 
   id=$(jq -r .id <<<"$proposal")
   if gh api "repos/$repo/issues/comments/$id/reactions" --paginate \
     --jq "[.[] | select(.content == \"+1\" and .user.login == \"$shepherd\")] | length" | grep -qv '^0$'; then
-    accept+=("$issue")
+    adopt+=("$issue")
   fi
 done
 
 join() { local IFS=,; echo "[$*]"; }
-jq -n --argjson sniff "$(join "${sniff[@]}")" --argjson survey "$(join "${survey[@]}")" --argjson accept "$(join "${accept[@]}")" \
-  '{sniff: $sniff, survey: $survey, accept: $accept}'
+jq -n --argjson sniff "$(join "${sniff[@]}")" --argjson survey "$(join "${survey[@]}")" --argjson adopt "$(join "${adopt[@]}")" \
+  '{sniff: $sniff, survey: $survey, adopt: $adopt}'

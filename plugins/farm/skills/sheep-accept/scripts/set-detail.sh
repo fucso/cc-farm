@@ -1,1 +1,0 @@
-../../../../../shared/set-detail.sh

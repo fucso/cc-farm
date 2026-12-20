@@ -1,11 +1,11 @@
 ---
 name: collie-patrol
-description: 全 open Issue の状態を詳細度とステータスで集計し、調査待ちの Issue に調査を dispatch する。提案済みの Issue には、再調査または本文への反映を dispatch する。単発実行で、必要な処理を済ませて終了する。Issue 全体の状態確認や調査の dispatch を頼まれたときに使う（例: "/farm:collie-patrol"、"patrol して"）。
+description: 全 open Issue の状態を詳細度とステータスで集計し、調査待ちの Issue に調査を dispatch する。提案済みの Issue には、再調査または採用を dispatch する。単発実行で、必要な処理を済ませて終了する。Issue 全体の状態確認や調査の dispatch を頼まれたときに使う（例: "/farm:collie-patrol"、"patrol して"）。
 ---
 
 # patrol
 
-- 全 open Issue の状態を1回確認し、調査待ちの Issue に調査（sniff または survey）を、提案済みの Issue に再調査（sniff または survey）または本文への反映（accept）を dispatch して終了するスキル。
+- 全 open Issue の状態を1回確認し、調査待ちの Issue に調査（sniff または survey）を、提案済みの Issue に再調査（sniff または survey）または採用（adopt）を dispatch して終了するスキル。
 
 ## 前提
 
@@ -34,5 +34,5 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
      - dispatched: dispatch したもの（セッションの URL を含む）
      - failed: dispatch に失敗したもの（原因を含む）
      - stuckInvestigating: 閾値（thresholds.json）を超えて調査中のまま止まっているもの
-       - awaitingMuster: 提案済みで、dispatch の対象にならなかった（muster 待ちの）もの
+     - awaitingMuster: 提案済みで、dispatch の対象にならなかった（muster 待ちの）もの
    - 該当が無い項目は「なし」と書く。

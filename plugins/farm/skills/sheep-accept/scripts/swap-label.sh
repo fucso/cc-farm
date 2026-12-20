@@ -1,1 +1,0 @@
-../../../../../shared/swap-label.sh

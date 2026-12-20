@@ -43,15 +43,12 @@ for n in $(jq -r '.[] | select(.labels | index("farm:status:investigating")) | .
 done
 
 classified=$("$script_dir/classify-proposed.sh")
-for skill in sniff survey; do
+for skill in sniff survey adopt; do
   for n in $(jq -r ".$skill[]" <<<"$classified"); do
     dispatch "$n" "sheep-$skill"
   done
 done
-for n in $(jq -r '.accept[]' <<<"$classified"); do
-  dispatch "$n" sheep-accept
-done
-proposed=$(jq -c --argjson c "$classified" '[.[] | select(.labels | index("farm:status:proposed")) | .number] - ($c.sniff + $c.survey + $c.accept)' <<<"$issues")
+proposed=$(jq -c --argjson c "$classified" '[.[] | select(.labels | index("farm:status:proposed")) | .number] - ($c.sniff + $c.survey + $c.adopt)' <<<"$issues")
 
 counts=$(jq -c '
   def pick($prefix): [.labels[] | select(startswith($prefix)) | ltrimstr($prefix)][0] // "none";
