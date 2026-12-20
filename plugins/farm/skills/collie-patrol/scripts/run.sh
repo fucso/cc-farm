@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 全 open Issue を詳細度とステータスで集計し、調査待ちの Issue に調査を dispatch して、結果を JSON で出力する。
+# 全 open Issue を詳細度とステータスで集計し、調査待ちの Issue に調査を、提案済みの Issue に再調査または本文への反映を dispatch して、結果を JSON で出力する。
 # 使い方: run.sh
 set -euo pipefail
 script_dir=$(cd "$(dirname "$0")" && pwd)
@@ -9,13 +9,11 @@ now=$(date +%s)
 
 issues=$(gh api "repos/$repo/issues?state=open" --paginate --jq '.[] | select(has("pull_request") | not) | {number, labels: [.labels[].name]}' | jq -s .)
 
-
 # dispatch <issue> <skill>
 dispatch() {
   local n=$1 skill=$2 url err error
-  local prompt="/farm:$skill $n"
   err=$(mktemp)
-  if url=$("$script_dir/dispatch.sh" "$prompt" 2>"$err"); then
+  if url=$("$script_dir/dispatch.sh" "/farm:$skill $n" 2>"$err"); then
     dispatched+=("$(jq -nc --argjson issue "$n" --arg url "$url" '{issue: $issue, url: $url}')")
   else
     error=$(cat "$err")
@@ -44,7 +42,13 @@ for n in $(jq -r '.[] | select(.labels | index("farm:status:investigating")) | .
   fi
 done
 
-proposed=$(jq -c '[.[] | select(.labels | index("farm:status:proposed")) | .number]' <<<"$issues")
+classified=$("$script_dir/classify-proposed.sh")
+for skill in sniff survey adopt; do
+  for n in $(jq -r ".$skill[]" <<<"$classified"); do
+    dispatch "$n" "sheep-$skill"
+  done
+done
+proposed=$(jq -c --argjson c "$classified" '[.[] | select(.labels | index("farm:status:proposed")) | .number] - ($c.sniff + $c.survey + $c.adopt)' <<<"$issues")
 
 counts=$(jq -c '
   def pick($prefix): [.labels[] | select(startswith($prefix)) | ltrimstr($prefix)][0] // "none";
