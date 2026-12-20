@@ -64,7 +64,7 @@ argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブラン�
    - 本文には、変更の概要と検証の証跡（実行したことと観測した結果）を書く。
    - 本文に `## pstack 実施記録` の節を必ず含める。
      - playbook 名を書く。
-     - `deslop` と `no-comments` を実施したかを書く。
+     - `deslop`、`no-comments`、`unslop`、`technical-writing` を実施したかを書く。
      - `interrogate` の構成（モデル数と、指摘の再検証の有無）を書く。
    - 本文を /pstack:unslop と /pstack:technical-writing に通してから、ファイルに保存する。
    - 節が無い本文は、スクリプトが失敗して止まる。
