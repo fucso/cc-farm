@@ -62,7 +62,7 @@ stateDiagram-v2
 ## 構想 Issue
 
 - 構想・マイルストーンの Issue は、種別ラベル farm:kind:concept で、タスク Issue と分ける。
-  - 種別ラベルの定義は kind-labels.json にある。
+  - 種別ラベルの定義は labels.json [farm:kind:] にある。
 - 構想 Issue は、複数のタスクにまたがり、閉じない。
 - farm:detail: ラベルは付けない。ready にする対象ではないため。
 - ステータスのライフサイクルは、調査系（needs-investigation / investigating / proposed）と共通。
