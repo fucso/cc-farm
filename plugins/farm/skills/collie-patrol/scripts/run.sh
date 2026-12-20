@@ -13,7 +13,7 @@ issues=$(gh api "repos/$repo/issues?state=open" --paginate --jq '.[] | select(ha
 dispatch() {
   local n=$1 skill=$2 url err error
   err=$(mktemp)
-  if url=$("$script_dir/dispatch-skill.sh" "$skill" "$n" 2>"$err"); then
+  if url=$("$script_dir/dispatch.sh" "/farm:$skill $n" 2>"$err"); then
     dispatched+=("$(jq -nc --argjson issue "$n" --arg url "$url" '{issue: $issue, url: $url}')")
   else
     error=$(cat "$err")

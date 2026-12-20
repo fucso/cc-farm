@@ -5,5 +5,5 @@ set -euo pipefail
 dir=$(dirname "$0")
 issue=$1
 "$dir/swap-label.sh" "$issue" status proposed
-url=$("$dir/dispatch-skill.sh" sheep-accept "$issue")
+url=$("$dir/dispatch.sh" "/farm:sheep-accept $issue")
 jq -n --arg url "$url" '{url: $url}'

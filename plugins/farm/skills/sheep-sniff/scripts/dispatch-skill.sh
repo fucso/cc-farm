@@ -1,1 +1,0 @@
-../../../../../shared/dispatch-skill.sh

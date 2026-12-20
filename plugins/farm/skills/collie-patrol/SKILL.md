@@ -10,6 +10,7 @@ description: 全 open Issue の状態を詳細度とステータスで集計し�
 ## 前提
 
 - farm プラグインがインストールされていて、/farm:common-sense が使えること。
+- dispatch 先の on the web の環境に、farm プラグイン（farm@cc-farm）がインストールされていること。
 - gh と jq が利用可能で、認証済みであること。
 - claude の `--cloud` オプションと、疑似端末を割り当てる script コマンドが使えること。
 - farm:status: のラベルがリポジトリに存在すること。
