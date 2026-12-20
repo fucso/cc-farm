@@ -2,12 +2,28 @@
 name: sheep-implement
 description: 渡されたタスクを実装し、自己レビューして push し、必要なら PR を作成して CI を監視する。実装の進め方は pstack の poteto-mode に、自己レビューは interrogate に委譲する。マージはしない。
 argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブランチ>]... <タスク>"
+hooks:
+  PostToolUse:
+    - matcher: "Skill"
+      hooks:
+        - type: command
+          command: '"${CLAUDE_PLUGIN_ROOT}"/skills/sheep-implement/scripts/pstack-gate.sh record'
+  PreToolUse:
+    - matcher: "Bash"
+      hooks:
+        - type: command
+          command: '"${CLAUDE_PLUGIN_ROOT}"/skills/sheep-implement/scripts/pstack-gate.sh check'
 ---
 
 # implement
 
 - 渡されたタスクを、実装から CI 監視まで進めるスキル。
 - 実装の進め方そのものは pstack に委譲し、このスキルは入口・出口・ガードレールだけを持つ。
+
+## 優先順位
+
+- farm の手順と pstack の指示が衝突したら、pstack の指示を優先する。
+- pstack のステップは省略しない。
 
 ## 引数
 
@@ -37,11 +53,12 @@ argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブラン�
 2. 実装
    - タスクを /pstack:poteto-mode に渡して起動する。
    - 完了条件として「実装と検証までで終わること」を付け加える。push 以降は後続の手順で行う。
-   - playbook は指定しない。poteto-mode のルーターに選ばせる。
+   - playbook は Feature を指定し、ToDo に展開して進める。
+   - コミットの前に /pstack:deslop を実行する。
    - 検証は poteto-mode の仕事であり、リポジトリに project の verify スキルがあればそれを使うのも poteto-mode 側の判断に含まれる。
    - この環境で実検証が不可能な場合は、証跡を偽らず、その旨を PR 本文に明記する。
 3. 自己レビュー
-   - 差分に対して /pstack:interrogate を実行する。
+   - 差分に対して /pstack:no-comments を実行し、その後に /pstack:interrogate を実行する。
    - "act on" に分類された指摘は直す。
    - それ以外で重要なものは、PR 本文に残して見えるようにする。
 4. push
@@ -49,7 +66,13 @@ argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブラン�
    - 現在のブランチを push する。
 5. PR 作成
    - --pr が無い場合だけ、ドラフトのプルリクエストを --base のブランチあてに作成する。
-   - 本文には、変更の概要と検証の証跡（実行したことと観測した結果）を書き、ファイルに保存する。
+   - 本文には、変更の概要と検証の証跡（実行したことと観測した結果）を書く。
+   - 本文に `## pstack 実施記録` の節を必ず含める。
+     - playbook 名を書く。
+     - `deslop`、`no-comments`、`unslop`、`technical-writing` を実施したかを書く。
+     - `interrogate` の構成（モデル数と、指摘の再検証の有無）を書く。
+   - 本文を /pstack:unslop と /pstack:technical-writing に通してから、ファイルに保存する。
+   - 節が無い本文は、スクリプトが失敗して止まる。
    - 次のスクリプトを実行する。
 
      ```
