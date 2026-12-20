@@ -43,10 +43,12 @@ stateDiagram-v2
     [*] --> needs_investigation: ユーザーが調査を依頼、または muster が ready 以外で起票
     needs_investigation --> investigating: sniff が着手
     investigating --> proposed: sniff が提案を投稿して終了
+    proposed --> investigating: ユーザーの最新コメントを patrol が検出し、sniff が着手
+    proposed --> ready: shepherd のリアクションまたは同意を検出し、adopt が方針提案を採用して本文に反映
     investigating --> needs_human: 人間の判断が要る問題を検出
 ```
 
-- ready に遷移するのは muster と fold だけ。
+- ready に遷移するのは muster と fold と adopt だけ。
 - muster は、ready 以外の詳細度で起票した Issue に、needs-investigation を付ける。
 - fold は、詳細度が ready の Issue を ready に、open な PR を持つ Issue を in-review にする。それ以外の Issue にはステータスを付けない。
 - needs-human への遷移では、理由をコメントに書く。
@@ -57,6 +59,8 @@ stateDiagram-v2
   - needs-investigation は、sniff の dispatch 待ちであり、ユーザーが調査を依頼する印でもある。
   - ラベルのない draft は、調査の対象にしない。
   - investigating の Issue は、ユーザーが触らない。
+  - proposed の Issue は、最新コメントがエージェント以外なら sniff（構想 Issue は survey）で再調査し、最新の方針提案に shepherd の +1 リアクションがあれば adopt で ready にする。
+  - コメントの意味（同意か変更か）は、キーワード照合ではなくエージェントが判定する。
   - 「やらないほうがよい」という結論も、提案として出し、proposed にする。
 
 ## 構想 Issue

@@ -81,7 +81,10 @@
 - 全 open Issue を詳細度とステータスで集計し、件数を shepherd 🧑‍🌾 に報告する。
 - 調査待ち（farm:status:needs-investigation）の Issue すべてに、調査を dispatch する。
   - 構想 Issue（farm:kind:concept）は survey に、それ以外は sniff に dispatch する。
-- 閾値を超えて調査中のまま止まっている Issue と、提案済み（farm:status:proposed）の muster 待ちの Issue を報告する。
+- 提案済み（farm:status:proposed）の Issue に、次の dispatch を行う。
+  - 最新コメントが shepherd 🧑‍🌾 などのユーザーのコメントなら、sniff（構想 Issue は survey）に再調査を dispatch する。
+  - 最新の方針提案に shepherd 🧑‍🌾 の +1 リアクションがあれば、adopt に採用を dispatch する。
+- 閾値を超えて調査中のまま止まっている Issue と、dispatch の対象にならない提案済み（farm:status:proposed）の muster 待ちの Issue を報告する。
 
 ### mend 🐑
 
@@ -101,7 +104,17 @@
 
 - 実装に着手できないレベルの Issue（idea / draft）を調べ、結果を提案コメントとして残し、提案済み（farm:status:proposed）にする。
 - 到達できる一番上のゴールを狙う。ゴールは、方針提案、調査報告、質問リストの3つ。
+- 提案済みの Issue に、ユーザーの最新コメントがある場合は、その内容を設計に取り込む。提案への同意なら設計を進めず、軽微な変更つきの同意ならその変更を反映した提案を投稿してから、adopt に採用を dispatch する。
 - Issue 本文の書き換えと実装はしない。
+
+### adopt 🐑
+
+```
+/farm:sheep-adopt <issue番号>
+```
+
+- 提案済み（farm:status:proposed）の Issue の最新の方針提案を採用し、本文の要件・完了条件・範囲外・未確定事項に反映し、ready にする。
+- 調査報告・質問リストの提案は対象外。
 
 ### survey 🐑
 
