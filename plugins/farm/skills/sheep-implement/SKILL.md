@@ -2,6 +2,17 @@
 name: sheep-implement
 description: 渡されたタスクを実装し、自己レビューして push し、必要なら PR を作成して CI を監視する。実装の進め方は pstack の poteto-mode に、自己レビューは interrogate に委譲する。マージはしない。
 argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブランチ>]... <タスク>"
+hooks:
+  PostToolUse:
+    - matcher: "Skill"
+      hooks:
+        - type: command
+          command: '"${CLAUDE_PLUGIN_ROOT}"/skills/sheep-implement/scripts/pstack-gate.sh record'
+  PreToolUse:
+    - matcher: "Bash"
+      hooks:
+        - type: command
+          command: '"${CLAUDE_PLUGIN_ROOT}"/skills/sheep-implement/scripts/pstack-gate.sh check'
 ---
 
 # implement
@@ -20,12 +31,6 @@ argument-hint: "[--pr <PR番号>] --base <ブランチ> [--upstream <ブラン�
 - --base（必須）: PR のマージ先。作業の最初に取り込み、新規に作成する PR のマージ先にする。
 - --upstream（任意、複数可）: 作業の最初に、--base に続けて取り込むブランチ。
 - タスク（必須）: 実装する内容。対象のファイルや行、要件を含む本文。$ARGUMENTS で受け取る。
-
-## フック
-
-- 次のフックを、作業の最初に設定する（hooks.json の内容を、作業ツリーの .claude/settings.local.json に書く）。
-  - `deslop`・`no-comments`・`unslop` の呼び出しを記録する。
-  - 必須のスキルが未実施の間は、`git commit` と create-pr.sh を拒否する。
 
 ## 前提
 
