@@ -50,6 +50,15 @@ failed=()
 relabeled=()
 stalled=()
 
+for n in $(issues_with needs-human); do
+  result=$("$script_dir/responded.sh" "$n")
+  if [ "$(jq .responded <<<"$result")" = true ]; then
+    to=$(jq -r 'if .pr then "in-review" else "ready" end' <<<"$result")
+    "$script_dir/swap-label.sh" "$n" status "$to"
+    relabeled+=("{\"issue\":$n,\"to\":\"$to\"}")
+  fi
+done
+
 for n in $(issues_with ready); do
   if [ "$(unready_blockers "$n")" -gt 0 ]; then
     "$script_dir/swap-label.sh" "$n" status blocked
