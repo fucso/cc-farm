@@ -62,6 +62,12 @@ argument-hint: "[PR番号またはURL]"
      ```
      ${CLAUDE_SKILL_DIR}/scripts/finish.sh <issue>
      ```
+5. Stack への取り込み
+   - /farm:sheep-stack を呼び出す。
+
+     ```
+     /farm:sheep-stack <issue>
+     ```
 
 ## ガードレール
 

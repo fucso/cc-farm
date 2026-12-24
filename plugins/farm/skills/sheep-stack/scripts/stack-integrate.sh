@@ -1,0 +1,1 @@
+../../../../../shared/stack-integrate.sh
