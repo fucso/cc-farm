@@ -103,6 +103,12 @@ argument-hint: "[PR番号またはURL]"
      ```
      ${CLAUDE_SKILL_DIR}/scripts/finish.sh <issue> <pr> [--question]
      ```
+9. Stack への取り込み
+   - 手順 8 を `--question` なしで実行した場合だけ、/farm:sheep-stack を呼び出す。
+
+     ```
+     /farm:sheep-stack <issue>
+     ```
 
 ## ガードレール
 
