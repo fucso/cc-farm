@@ -22,7 +22,7 @@ argument-hint: "[issue番号]"
    - 次のスクリプトを実行し、標準出力を計画ファイルに保存する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/stack-plan.sh <issue>
+     ${CLAUDE_SKILL_DIR}/scripts/plan.sh <issue>
 
      return { status: create | append | blocked | skip, reason, stack: [{ issue, pr, branch, base }]（下から順）, stackNumber, add: [PR番号] }
      ```
@@ -33,7 +33,7 @@ argument-hint: "[issue番号]"
    - 次のスクリプトを実行する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/stack-lock.sh lock <計画ファイル>
+     ${CLAUDE_SKILL_DIR}/scripts/lock.sh lock <計画ファイル>
      ```
 
    - 終了コードが 10 の場合は、ほかの実行が取り込み中なので、何も変更せずに終了する。
@@ -42,7 +42,7 @@ argument-hint: "[issue番号]"
    - 現在のブランチ名を控え、次のスクリプトを実行する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/stack-integrate.sh <計画ファイル>
+     ${CLAUDE_SKILL_DIR}/scripts/integrate.sh <計画ファイル>
 
      return { status: "merged", changed: [更新したブランチ] } または { status: "conflict", branch, issue, files }（conflict の場合は終了コード 11）
      ```
@@ -56,7 +56,7 @@ argument-hint: "[issue番号]"
    - 取り込みがすべて終わってから、次のスクリプトを実行する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/stack-publish.sh <計画ファイル>
+     ${CLAUDE_SKILL_DIR}/scripts/publish.sh <計画ファイル>
      ```
 
    - スクリプトが失敗した場合は、手順 E2 に進む。
@@ -66,7 +66,7 @@ argument-hint: "[issue番号]"
    - 次のスクリプトを実行する。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/stack-lock.sh unlock <計画ファイル>
+     ${CLAUDE_SKILL_DIR}/scripts/lock.sh unlock <計画ファイル>
      ```
 
    - 手順 6 で push したブランチの CI を監視する。
@@ -80,13 +80,13 @@ argument-hint: "[issue番号]"
   1. 次のスクリプトを実行し、push も base の付け替えもせずに取り込みを破棄する。<戻り先ブランチ>は手順 4 で控えたブランチ。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/stack-integrate.sh <計画ファイル> --abort <戻り先ブランチ>
+     ${CLAUDE_SKILL_DIR}/scripts/integrate.sh <計画ファイル> --abort <戻り先ブランチ>
      ```
 
   2. 次のスクリプトを実行し、コンフリクトした PR の Issue 以外を in-review に戻す。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/stack-lock.sh unlock <計画ファイル> --except <コンフリクトした Issue>
+     ${CLAUDE_SKILL_DIR}/scripts/lock.sh unlock <計画ファイル> --except <コンフリクトした Issue>
      ```
 
   3. 次のスクリプトを実行し、コンフリクトした PR の Issue を needs-human にする。理由に、コンフリクトしたファイルと、人間が判断すべきことを書く。
@@ -100,7 +100,7 @@ argument-hint: "[issue番号]"
   1. 次のスクリプトを実行し、全 Issue を in-review に戻す。
 
      ```
-     ${CLAUDE_SKILL_DIR}/scripts/stack-lock.sh unlock <計画ファイル>
+     ${CLAUDE_SKILL_DIR}/scripts/lock.sh unlock <計画ファイル>
      ```
 
   2. 失敗の原因を最後のメッセージで報告して終了する。Issue のラベルは in-review のままにする。

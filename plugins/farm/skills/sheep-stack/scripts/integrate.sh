@@ -5,7 +5,7 @@
 # 取り込み済みのブランチは飛ばすため、何度実行しても同じ結果になる。作業ツリーはクリーンであること。
 # --abort <戻り先ブランチ>: 進行中の merge を中止し、戻り先を origin の状態に戻して、計画のほかのローカルブランチを削除する。
 # 出力: {"status":"merged","changed":[取り込みで更新したブランチ]} または {"status":"conflict","branch":"...","issue":N,"files":[...]}
-# 使い方: stack-integrate.sh <plan-file> [--abort <戻り先ブランチ>]
+# 使い方: integrate.sh <plan-file> [--abort <戻り先ブランチ>]
 set -euo pipefail
 plan=$1
 mapfile -t branches < <(jq -r '.stack[].branch' "$plan")

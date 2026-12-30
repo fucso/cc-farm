@@ -6,7 +6,7 @@
 #   create: 新しい Stack を作る。
 #   append: 既存の Stack の一番上に add を足す。
 # 終了コード: create と append は 0、skip と blocked は 10。
-# 使い方: stack-plan.sh <issue>
+# 使い方: plan.sh <issue>
 set -euo pipefail
 issue=$1
 dir=$(dirname "$0")

@@ -2,7 +2,7 @@
 # 計画の対象の Issue を、取り込みの間だけ in-progress にし、終わったら in-review に戻す。
 # unlock の --except は、人間の判断待ちにした Issue で、ラベルに触れない。
 # lock は、対象のどれかが in-review でなければ（ほかの実行が取り込み中など）、何も変えずに終了コード 10 で終了する。
-# 使い方: stack-lock.sh lock|unlock <plan-file> [--except <issue>]
+# 使い方: lock.sh lock|unlock <plan-file> [--except <issue>]
 set -euo pipefail
 action=$1
 plan=$2

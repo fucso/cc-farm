@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 取り込み済みのブランチをまとめて（atomic に）push し、base を1つ下の PR のブランチに付け替えて、Stack を作る（または一番上に足す）。
 # 一番下の PR の base は変えない。
-# 使い方: stack-publish.sh <plan-file>
+# 使い方: publish.sh <plan-file>
 set -euo pipefail
 plan=$1
 status=$(jq -r .status "$plan")
