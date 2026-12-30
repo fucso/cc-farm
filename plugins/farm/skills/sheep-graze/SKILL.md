@@ -72,6 +72,12 @@ argument-hint: "[issue番号またはURL]"
      ```
      ${CLAUDE_SKILL_DIR}/scripts/finish.sh <issue> <pr>
      ```
+7. Stack への取り込み
+   - /farm:sheep-stack を呼び出す。
+
+     ```
+     /farm:sheep-stack <issue>
+     ```
 
 ## ガードレール
 

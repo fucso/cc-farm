@@ -134,3 +134,14 @@
 
 - 他の PR のマージで base より behind になった PR に base を取り込み、コンフリクトの解消と CI のパスまで進め、レビュー待ち（farm:status:in-review）に戻す。
 - 解消できない場合は、人間の判断待ち（farm:status:needs-human）にする。
+
+### stack 🐑
+
+```
+/farm:sheep-stack <issue番号>
+```
+
+- graze、mend、trail が Issue を in-review にした直後に呼び出される。
+- Issue が構想 Issue（farm:kind:concept）の sub-issue で、すべてのタスクの PR が揃っていれば、open な PR を依存順（同順は Issue 番号順）に並んだ1つの Stack にまとめる。
+- 下の PR のブランチを上の PR に取り込み、コンフリクトの解消まで行う。人間の判断が要る場合は、Stack を作らず、人間の判断待ち（farm:status:needs-human）にする。
+- 構想 Issue の sub-issue でない場合や、PR が揃っていない場合は、何もしない。
